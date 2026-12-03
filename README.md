@@ -56,6 +56,20 @@ With GRAFT, the pooled test mAP50 of YOLO26n rose from 14.5 with the default aug
 
 *Fig. 5. Test results of YOLO26n with 10 seeds per method. (a) Pooled test mAP50 with one dot per seed and the mean as a bar. (b) Rare-group AP50 with one dot per seed. (c) mAP50 on each test set with the 95% bootstrap interval of the mean over seeds. (d) False positives per empty test frame against the pooled test mAP50, as means over seeds. RFS denotes repeat-factor sampling.*
 
+**Detections and heat maps.** Fig. 6 shows the detections of both models (seed 0) on one frame of each test set, chosen from the labels before any detection was drawn. On these frames the two models detected the same annotated animals and differed only in their false detections. Over the test frames without collected specimens, the two models detected the same number of annotated animals on 340 of the 420 frames with animals per seed; on 55 frames GRAFT detected more of them and on 25 fewer, and Fig. 7 shows the three frames with the largest difference in each direction. Over all 671 test frames with annotated animals and ten seeds, about a third of the Grad-CAM heat lay inside the annotated animals for both models, 31.0% for GRAFT and 32.1% for the default augmentation (Fig. 8 shows the frames of Fig. 6).
+
+<p align="center"><img src="docs/img/fig6_detections.jpg" width="900" alt="Detections on one frame of each test set"></p>
+
+*Fig. 6. Detections of YOLO26n trained with the default augmentation and with GRAFT on one frame of each test set, seed 0. The frames were chosen from the labels before any detection was drawn. Boxes show the detections at a confidence of 0.25 or more with taxon and confidence; a detection is correct when it overlaps an annotated animal of its taxon with an intersection over union of at least 0.5.*
+
+<p align="center"><img src="docs/img/fig7_differences.jpg" width="900" alt="Frames where the two models differ"></p>
+
+*Fig. 7. Test frames on which the two models of Fig. 6 detected different numbers of annotated animals: the three frames with the largest difference in each direction, at most one per test set, without collected specimens. The headers give the number of such frames per seed, averaged over ten seeds.*
+
+<p align="center"><img src="docs/img/fig8_heatmaps.jpg" width="900" alt="Grad-CAM heat maps"></p>
+
+*Fig. 8. Grad-CAM heat maps of the two models of Fig. 6 on its frames, overlaid with an opacity proportional to the heat and scaled to the same range in each frame. White boxes are the annotated animals; the tag gives the share of the heat inside them.*
+
 **Label budget.** With 25% of the cruise training frames GRAFT reached 17.8 points, above the 14.4 points of the default augmentation with all cruise training frames over the same five seeds. Pooled test results of YOLO26n over five seeds:
 
 | Cruise frames | mAP50, Default | mAP50, GRAFT | Rare-group AP50, Default | Rare-group AP50, GRAFT |
