@@ -15,7 +15,7 @@ Benthic megafauna are common on the deep seafloor. Detecting them is key to samp
 
 ![Fig. 1](docs/img/fig1_concept.png)
 
-*Fig. 1. Detection of deep-sea benthic megafauna across cruises. (a) Training sources: a cruise training frame and an archive close-up of an anemone. (b) Problems. P1: the five test sets, each adding one source of shift to the training dives, with the mAP50 of the default augmentation on each. P2: boxes of the rare taxa in the cruise training dives and in the archive training set on a logarithmic scale. P3: an archive crustacean in its source frame and pasted into a cruise frame with the lighting of that source frame. (c) Output of GRAFT. Top: the anemone of (a) relit and pasted into a cruise training frame. Middle: on a held-out dive, YOLO26n trained with GRAFT detects an anemone that the default training misses at a score of 0.25. Bottom: pooled test mAP50 over 10 seeds.*
+*Fig. 1. Detection of deep-sea benthic megafauna across cruises. (a) Training sources: a cruise training frame and an archive close-up of an anemone. (b) Problems. P1: the five test sets, each adding one source of shift to the training dives, with the mAP50 of the default augmentation on each. P2: boxes of the rare taxa in the cruise training dives and in the archive training set on a logarithmic scale. P3: an archive crustacean in its source frame and pasted into a cruise frame with the lighting of that source frame. (c) Output of GRAFT. Top: the anemone of (a) relit and pasted into a cruise training frame. Middle: on a held-out dive, YOLO26n trained with GRAFT detects an anemone with a confidence of 0.82, which training with the default augmentation misses at a confidence threshold of 0.25. Bottom: pooled test mAP50 over 10 seeds.*
 
 ## Method
 
@@ -60,7 +60,7 @@ With GRAFT, the pooled test mAP50 of YOLO26n rose from 14.5 with the default aug
 
 <p align="center"><img src="docs/img/fig6_detections.jpg" width="900" alt="Detections on one frame of each test set"></p>
 
-*Fig. 6. Detections of YOLO26n trained with the default augmentation and with GRAFT on one frame of each test set, seed 0. The frames were chosen from the labels before any detection was drawn. Boxes show the detections at a confidence of 0.25 or more with taxon and confidence; a detection is correct when it overlaps an annotated animal of its taxon with an intersection over union of at least 0.5.*
+*Fig. 6. Detections of YOLO26n trained with the default augmentation and with GRAFT on one frame of each test set, seed 0. The frames were chosen from the labels before any detection was drawn. Boxes show the detections at a confidence threshold of 0.25 with taxon and confidence; a detection is correct when it overlaps an annotated animal of its taxon with an intersection over union of at least 0.5.*
 
 <p align="center"><img src="docs/img/fig7_differences.jpg" width="900" alt="Frames where the two models differ"></p>
 
