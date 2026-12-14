@@ -28,6 +28,8 @@ h3{font-size:1.05rem;margin:22px 0 6px}
 figure{margin:18px 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
 figure img{max-width:100%;height:auto;display:block;margin:0 auto}
 figcaption{color:var(--mut);font-size:.9rem;margin-top:8px}
+.gifs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:12px}
+.gifs figure{margin:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
 .stat b{display:block;font-size:1.7rem;color:var(--acc)}
@@ -68,7 +70,7 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:.9rem;border-top:1px solid
 </div></header>
 
 <nav><div class="wrap">
-<a href="#overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#data">Data</a><a href="#limits">Limitations</a><a href="#repro">Reproduce</a><a href="#citation">Citation</a>
+<a href="#overview">Overview</a><a href="#video">Video</a><a href="#method">Method</a><a href="#results">Results</a><a href="#data">Data</a><a href="#limits">Limitations</a><a href="#repro">Reproduce</a><a href="#citation">Citation</a>
 </div></nav>
 
 <main class="wrap">
@@ -85,6 +87,21 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:.9rem;border-top:1px solid
 <div class="stat"><b>YOLO26n</b><span>detector and inference unchanged; GRAFT acts only on the training frames</span></div>
 </div>
 <figure><img src="img/fig1_concept.png" alt="Detection of deep-sea benthic megafauna across cruises" loading="lazy"><figcaption>Fig. 1. Detection of deep-sea benthic megafauna across cruises. (a) Training sources: a cruise training frame and an archive close-up of an anemone. (b) Problems. P1: the five test sets, each adding one source of shift to the training dives, with the mAP50 of the default augmentation on each. P2: boxes of the rare taxa in the cruise training dives and in the archive training set on a logarithmic scale. P3: an archive crustacean in its source frame and pasted into a cruise frame with the lighting of that source frame. (c) Output of GRAFT. Top: the anemone of (a) relit and pasted into a cruise training frame. Middle: on a held-out dive, YOLO26n trained with GRAFT detects an anemone with a confidence of 0.82, which training with the default augmentation misses at a confidence threshold of 0.25. Bottom: pooled test mAP50 over 10 seeds.</figcaption></figure>
+</section>
+
+<section id="video">
+<h2>Detection on cruise video</h2>
+<p>Each clip runs for 8 s at the speed of the video. YOLO26n trained with the default augmentation (left, grey boxes) and with GRAFT (right, blue boxes) detects animals in every frame on its own, at a score threshold of 0.25, with the seed-0 models of the test comparison. A rule written before any test result chose the clips. In each test set it took the clip whose centre frame holds the most animals that GRAFT found and the default model missed. It also took the clips with rare animals that GRAFT found and two clips that show its limits, many false detections and a low-contrast seafloor. The date and time burned into the video were removed.</p>
+<div class="gifs">
+<figure><img src="img/clip_test_T1.gif" alt="Detections on a cruise clip, T1, new dives" loading="lazy" width="724" height="227"><figcaption>T1, new dives.</figcaption></figure>
+<figure><img src="img/clip_test_T3.gif" alt="Detections on a cruise clip, T3, second camera" loading="lazy" width="724" height="227"><figcaption>T3, second camera.</figcaption></figure>
+<figure><img src="img/clip_test_T4.gif" alt="Detections on a cruise clip, T4, new cruise" loading="lazy" width="724" height="227"><figcaption>T4, new cruise.</figcaption></figure>
+<figure><img src="img/clip_test_T5.gif" alt="Detections on a cruise clip, T5, new vehicle" loading="lazy" width="724" height="227"><figcaption>T5, new vehicle.</figcaption></figure>
+<figure><img src="img/clip_rare_1.gif" alt="Detections on a cruise clip, T1, new dives, rare taxon (anemone)" loading="lazy" width="724" height="227"><figcaption>T1, new dives. Rare taxon (anemone).</figcaption></figure>
+<figure><img src="img/clip_rare_2.gif" alt="Detections on a cruise clip, T1, new dives, rare taxon (anemone)" loading="lazy" width="724" height="227"><figcaption>T1, new dives. Rare taxon (anemone).</figcaption></figure>
+<figure><img src="img/clip_limit_fp.gif" alt="Detections on a cruise clip, T2, new site, limit: false detections" loading="lazy" width="724" height="227"><figcaption>T2, new site. Limit: false detections.</figcaption></figure>
+<figure><img src="img/clip_limit_lowcontrast.gif" alt="Detections on a cruise clip, T2, new site, limit: low contrast" loading="lazy" width="724" height="227"><figcaption>T2, new site. Limit: low contrast.</figcaption></figure>
+</div>
 </section>
 
 <section id="method">
@@ -165,6 +182,7 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:.9rem;border-top:1px solid
 <tr><td>T4</td><td class="l">Cruise B, high-definition and standard-definition cameras</td><td class="l">cruise, cameras</td><td>406</td></tr>
 <tr><td>T5</td><td class="l">Cruise C, pan-tilt and manipulator cameras</td><td class="l">vehicle, cruise</td><td>403</td></tr>
 </tbody></table></div>
+<figure><img src="img/fig_dataset.jpg" alt="The annotated cruise data set" loading="lazy"><figcaption>The annotated cruise data set from three of our own cruises. (a) One frame of each camera group with its annotated animals, coloured as main taxa, rare taxa and other animals, and the set that the frame belongs to; below each frame, the numbers of frames and annotated animals of its camera group. (b) An animal of each of the 12 named taxa with the number of its boxes in all cruise frames; names of the rare taxa in gold. A fixed rule chose the frame with the most annotated animals of each camera group and the largest box of each taxon.</figcaption></figure>
 <p><b>Archive set.</b> Close-up frames from the JAMSTEC E-library of Deep-sea Images (<a href="https://www.godac.jamstec.go.jp/jedi/">J-EDI</a>), whose classes are mapped onto the same taxa (supplementary material, Section S1). The use of J-EDI images is subject to the J-EDI terms of use.</p>
 <p><b>Availability.</b> The cruise frames and their annotations will be released on the project page. Until then they are available from the corresponding authors on reasonable request. The repository holds the split lists (training dives, cross-validation folds, label-budget subsets, test sets T1&ndash;T5, imaging-condition subsets and the archive splits) as frame names, and the main and rare taxa of the evaluation.</p>
 </section>
