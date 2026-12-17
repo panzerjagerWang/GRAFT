@@ -16,6 +16,7 @@ graft     cross-source instance transplantation (the proposed method).  Animals 
                        colour cast of the ring with a mild change of brightness), 'median_gain' (one gain from the luminance
                        spread of the two rings and per-channel medians matched), 'poisson' (cv2.seamlessClone) or 'none'
             strength   range of the relighting strength lambda, drawn per paste
+            ring       width of the target ring of the 'local_range' relighting as a fraction of the shorter patch side
             degrade    match blur and sensor noise of the paste location, then re-encode the patch as JPEG
             mask       'sam' (alpha from the SAM mask, feathered) or 'rect' (the whole box crop)
             sources    'oc,cruise', 'oc' or 'cruise' ('oc' is the archive set); cruise instances only from images of the run's
@@ -90,12 +91,13 @@ def _ring(mask, width):
 class Graft:
     def __init__(self, bank, root, train_lists, p=0.5, extra=1.0, max_n=5, sampling='scarcity', alpha=0.5, placement='geom',
                  relight='affine_q', strength=(0.5, 1.0), degrade=True, mask='sam', sources='oc,cruise', select='random', targets='cruise',
-                 empty_targets=True, max_up=1.5, avoid_gear=True, max_tries=10, scale=(0.5, 1.5), rot=0.0, **kw):
+                 empty_targets=True, max_up=1.5, avoid_gear=True, max_tries=10, scale=(0.5, 1.5), rot=0.0, ring=0.15, **kw):
         self.p, self.extra, self.max_n = p, extra, max_n
         self.scale, self.rot = tuple(scale), float(rot)
         self.sampling, self.placement, self.relight, self.strength = sampling, placement, relight, tuple(strength)
         self.degrade, self.mask, self.select, self.targets, self.empty_targets, self.max_up = degrade, mask, select, targets, empty_targets, max_up
         self.max_tries = max_tries
+        self.ring = float(ring)    # width of the target ring of local_range relighting, fraction of the shorter patch side
         self.crops = os.path.join(bank, 'crops')
         self.gear_file = os.path.join(bank, 'gear', 'masks.npz') if avoid_gear else None
         self.gear = None
@@ -310,7 +312,7 @@ class Graft:
         if m.sum() < 6:
             return None
         if self.relight == 'local_range':
-            ring = _ring(m, max(2, int(0.15 * min(m.shape))))
+            ring = _ring(m, max(2, int(self.ring * min(m.shape))))
             if ring.sum() < 20:
                 ring = m == 0
             if ring.sum() >= 20:

@@ -1,0 +1,305 @@
+{
+ "B0_base": {
+  "label": "Default",
+  "aug": "base"
+ },
+ "B1_rfs": {
+  "label": "Repeat-factor sampling (RFS), threshold 0.1",
+  "aug": "base",
+  "rfs": 0.1
+ },
+ "B2_mixup": {
+  "label": "MixUp with probability 0.15",
+  "aug": "base",
+  "hyp": {
+   "mixup": 0.15
+  }
+ },
+ "B6_photo": {
+  "label": "Generic photometric augmentation",
+  "aug": "photo",
+  "args": {}
+ },
+ "B7_ocenv": {
+  "label": "Habitat presets",
+  "aug": "ocenv",
+  "args": {}
+ },
+ "B8_ampmix": {
+  "label": "AmpMix",
+  "aug": "ampmix",
+  "args": {}
+ },
+ "B9_lumiaug": {
+  "label": "LumiAug",
+  "aug": "lumiaug",
+  "args": {}
+ },
+ "B3_naive_paste": {
+  "label": "Plain copy-paste",
+  "aug": "graft",
+  "args": {
+   "sampling": "instance",
+   "placement": "uniform",
+   "relight": "none",
+   "degrade": false,
+   "avoid_gear": false
+  }
+ },
+ "B5_poisson_paste": {
+  "label": "Poisson pasting",
+  "aug": "graft",
+  "args": {
+   "sampling": "instance",
+   "placement": "uniform",
+   "relight": "poisson",
+   "degrade": false,
+   "avoid_gear": false
+  }
+ },
+ "B10_context_collage": {
+  "label": "Context collage",
+  "aug": "graft",
+  "args": {
+   "sampling": "scarcity",
+   "placement": "uniform",
+   "relight": "none",
+   "degrade": false,
+   "mask": "rect",
+   "select": "context",
+   "avoid_gear": false
+  }
+ },
+ "B11_rfs_paste": {
+  "label": "RFS with plain copy-paste",
+  "aug": "graft",
+  "args": {
+   "sampling": "instance",
+   "placement": "uniform",
+   "relight": "none",
+   "degrade": false,
+   "avoid_gear": false
+  },
+  "rfs": 0.1
+ },
+ "GRAFT_s": {
+  "label": "GRAFT",
+  "aug": "graft",
+  "args": {
+   "sampling": "scarcity",
+   "placement": "uniform",
+   "degrade": false,
+   "max_tries": 30,
+   "p": 0.6,
+   "relight": "local_range"
+  }
+ },
+ "GRAFT_k": {
+  "label": "GRAFT with uniform taxon sampling",
+  "aug": "graft",
+  "args": {
+   "sampling": "instance",
+   "placement": "uniform",
+   "degrade": false,
+   "max_tries": 30,
+   "p": 0.6,
+   "relight": "local_range"
+  }
+ },
+ "GRAFT_s_norelight": {
+  "label": "GRAFT without relighting",
+  "aug": "graft",
+  "args": {
+   "sampling": "scarcity",
+   "placement": "uniform",
+   "degrade": false,
+   "max_tries": 30,
+   "p": 0.6,
+   "relight": "none"
+  }
+ },
+ "GRAFT_s_noempty": {
+  "label": "GRAFT without pasting into empty frames",
+  "aug": "graft",
+  "args": {
+   "sampling": "scarcity",
+   "placement": "uniform",
+   "degrade": false,
+   "max_tries": 30,
+   "p": 0.6,
+   "relight": "local_range",
+   "empty_targets": false
+  }
+ },
+ "GRAFT": {
+  "label": "GRAFT with row-conditional placement",
+  "aug": "graft",
+  "args": {
+   "sampling": "scarcity",
+   "placement": "geom",
+   "degrade": false,
+   "max_tries": 30,
+   "p": 0.6,
+   "relight": "local_range"
+  }
+ },
+ "GRAFT_s_snow": {
+  "label": "GRAFT with real marine snow",
+  "aug": "graft+snow",
+  "args": {
+   "sampling": "scarcity",
+   "placement": "uniform",
+   "degrade": false,
+   "max_tries": 30,
+   "p": 0.6,
+   "relight": "local_range"
+  }
+ },
+ "GRAFT_s_temporal": {
+  "label": "GRAFT with temporal neighbours",
+  "aug": "graft",
+  "args": {
+   "sampling": "scarcity",
+   "placement": "uniform",
+   "degrade": false,
+   "max_tries": 30,
+   "p": 0.6,
+   "relight": "local_range"
+  },
+  "temporal": true
+ },
+ "GRAFT_s_gear": {
+  "label": "GRAFT with equipment distractors",
+  "aug": "graft+gear",
+  "args": {
+   "sampling": "scarcity",
+   "placement": "uniform",
+   "degrade": false,
+   "max_tries": 30,
+   "p": 0.6,
+   "relight": "local_range"
+  }
+ },
+ "GRAFT_s_photo": {
+  "label": "GRAFT followed by the generic photometric augmentation",
+  "aug": "graft+photo",
+  "args": {
+   "sampling": "scarcity",
+   "placement": "uniform",
+   "degrade": false,
+   "max_tries": 30,
+   "p": 0.6,
+   "relight": "local_range"
+  }
+ },
+ "GRAFT_s_dense": {
+  "label": "GRAFT with denser pasting",
+  "aug": "graft",
+  "args": {
+   "sampling": "scarcity",
+   "placement": "uniform",
+   "degrade": false,
+   "max_tries": 30,
+   "p": 0.8,
+   "relight": "local_range",
+   "extra": 2.0
+  }
+ },
+ "GRAFT_s_full": {
+  "label": "GRAFT with full-strength relighting",
+  "aug": "graft",
+  "args": {
+   "sampling": "scarcity",
+   "placement": "uniform",
+   "degrade": false,
+   "max_tries": 30,
+   "p": 0.6,
+   "relight": "local_range",
+   "strength": [
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "GRAFT_s_wide": {
+  "label": "GRAFT with a wider size range",
+  "aug": "graft",
+  "args": {
+   "sampling": "scarcity",
+   "placement": "uniform",
+   "degrade": false,
+   "max_tries": 30,
+   "p": 0.6,
+   "relight": "local_range",
+   "scale": [
+    0.4,
+    2.0
+   ]
+  }
+ },
+ "GRAFT_s_rot": {
+  "label": "GRAFT with in-plane rotation",
+  "aug": "graft",
+  "args": {
+   "sampling": "scarcity",
+   "placement": "uniform",
+   "degrade": false,
+   "max_tries": 30,
+   "p": 0.6,
+   "relight": "local_range",
+   "rot": 30.0
+  }
+ },
+ "GRAFT_s_a025": {
+  "label": "GRAFT with a sampling exponent of 0.25",
+  "aug": "graft",
+  "args": {
+   "sampling": "scarcity",
+   "placement": "uniform",
+   "degrade": false,
+   "max_tries": 30,
+   "p": 0.6,
+   "relight": "local_range",
+   "alpha": 0.25
+  }
+ },
+ "GRAFT_s_a100": {
+  "label": "GRAFT with a sampling exponent of 1.0",
+  "aug": "graft",
+  "args": {
+   "sampling": "scarcity",
+   "placement": "uniform",
+   "degrade": false,
+   "max_tries": 30,
+   "p": 0.6,
+   "relight": "local_range",
+   "alpha": 1.0
+  }
+ },
+ "GRAFT_s_r10": {
+  "label": "GRAFT with a ring width of 10%",
+  "aug": "graft",
+  "args": {
+   "sampling": "scarcity",
+   "placement": "uniform",
+   "degrade": false,
+   "max_tries": 30,
+   "p": 0.6,
+   "relight": "local_range",
+   "ring": 0.1
+  }
+ },
+ "GRAFT_s_r25": {
+  "label": "GRAFT with a ring width of 25%",
+  "aug": "graft",
+  "args": {
+   "sampling": "scarcity",
+   "placement": "uniform",
+   "degrade": false,
+   "max_tries": 30,
+   "p": 0.6,
+   "relight": "local_range",
+   "ring": 0.25
+  }
+ }
+}

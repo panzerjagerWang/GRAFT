@@ -8,3 +8,7 @@ data/images/
 data/labels/
 data/labels14/
 data/images.csv
+data_pub/
+bank_pub/
+bank_pub_full/
+jobs_*.sh

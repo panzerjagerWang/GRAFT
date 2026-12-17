@@ -1,0 +1,222 @@
+{
+ "T1": {
+  "frames": 395,
+  "frames_with_animals": 163,
+  "animals": 277,
+  "mean_sd": {
+   "graft_more": [
+    27.9,
+    4.605552204797066
+   ],
+   "graft_fewer": [
+    11.3,
+    2.2632326929023945
+   ],
+   "same": [
+    123.8,
+    5.116422361159971
+   ],
+   "tp_default": [
+    89.0,
+    3.2317865716108862
+   ],
+   "tp_graft": [
+    106.0,
+    5.41602560309064
+   ],
+   "fp_default": [
+    76.6,
+    6.603029607687671
+   ],
+   "fp_graft": [
+    120.9,
+    3.6953424138441564
+   ]
+  },
+  "seed0": {
+   "graft_more": 24,
+   "graft_fewer": 10,
+   "same": 129,
+   "tp_default": 89,
+   "tp_graft": 103,
+   "fp_default": 74,
+   "fp_graft": 124
+  }
+ },
+ "T2": {
+  "frames": 224,
+  "frames_with_animals": 85,
+  "animals": 128,
+  "mean_sd": {
+   "graft_more": [
+    7.7,
+    2.1628170930011112
+   ],
+   "graft_fewer": [
+    4.0,
+    2.160246899469287
+   ],
+   "same": [
+    73.3,
+    3.368151487751768
+   ],
+   "tp_default": [
+    29.0,
+    2.4037008503093262
+   ],
+   "tp_graft": [
+    32.5,
+    1.7159383568311668
+   ],
+   "fp_default": [
+    48.8,
+    3.4896672875473067
+   ],
+   "fp_graft": [
+    92.4,
+    8.783823515733655
+   ]
+  },
+  "seed0": {
+   "graft_more": 7,
+   "graft_fewer": 4,
+   "same": 74,
+   "tp_default": 27,
+   "tp_graft": 30,
+   "fp_default": 51,
+   "fp_graft": 92
+  }
+ },
+ "T3": {
+  "frames": 201,
+  "frames_with_animals": 69,
+  "animals": 160,
+  "mean_sd": {
+   "graft_more": [
+    12.4,
+    2.3190036174568114
+   ],
+   "graft_fewer": [
+    7.4,
+    2.503331114069145
+   ],
+   "same": [
+    49.2,
+    1.8135294011647258
+   ],
+   "tp_default": [
+    57.3,
+    2.6267851073127395
+   ],
+   "tp_graft": [
+    63.9,
+    4.2282121254470875
+   ],
+   "fp_default": [
+    46.9,
+    7.694875639743056
+   ],
+   "fp_graft": [
+    62.3,
+    9.730250653389037
+   ]
+  },
+  "seed0": {
+   "graft_more": 17,
+   "graft_fewer": 4,
+   "same": 48,
+   "tp_default": 54,
+   "tp_graft": 70,
+   "fp_default": 51,
+   "fp_graft": 66
+  }
+ },
+ "T4": {
+  "frames": 384,
+  "frames_with_animals": 33,
+  "animals": 41,
+  "mean_sd": {
+   "graft_more": [
+    1.2,
+    1.0327955589886444
+   ],
+   "graft_fewer": [
+    0.7,
+    0.8232726023485646
+   ],
+   "same": [
+    31.1,
+    0.5676462121975466
+   ],
+   "tp_default": [
+    4.1,
+    0.9944289260117533
+   ],
+   "tp_graft": [
+    4.6,
+    1.0749676997731399
+   ],
+   "fp_default": [
+    53.7,
+    11.595497210363837
+   ],
+   "fp_graft": [
+    138.5,
+    22.441281405283235
+   ]
+  },
+  "seed0": {
+   "graft_more": 1,
+   "graft_fewer": 1,
+   "same": 31,
+   "tp_default": 4,
+   "tp_graft": 4,
+   "fp_default": 60,
+   "fp_graft": 154
+  }
+ },
+ "T5": {
+  "frames": 379,
+  "frames_with_animals": 70,
+  "animals": 82,
+  "mean_sd": {
+   "graft_more": [
+    6.2,
+    2.485513584307633
+   ],
+   "graft_fewer": [
+    1.7,
+    2.0575065816014617
+   ],
+   "same": [
+    62.1,
+    2.2335820757001272
+   ],
+   "tp_default": [
+    14.4,
+    2.1705094128132942
+   ],
+   "tp_graft": [
+    18.9,
+    2.282785822435191
+   ],
+   "fp_default": [
+    102.9,
+    21.880737342847173
+   ],
+   "fp_graft": [
+    143.6,
+    33.407251375179676
+   ]
+  },
+  "seed0": {
+   "graft_more": 5,
+   "graft_fewer": 0,
+   "same": 65,
+   "tp_default": 14,
+   "tp_graft": 19,
+   "fp_default": 83,
+   "fp_graft": 123
+  }
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "yolo26n": {
+  "params_M": 2.51,
+  "gflops": 5.9,
+  "params_M_fused": 2.38,
+  "gflops_fused": 5.3
+ },
+ "yolo26s": {
+  "params_M": 9.96,
+  "gflops": 22.8,
+  "params_M_fused": 9.47,
+  "gflops_fused": 20.8
+ },
+ "yolo11n": {
+  "params_M": 2.59,
+  "gflops": 6.5,
+  "params_M_fused": 2.58,
+  "gflops_fused": 6.4
+ },
+ "yolov8n": {
+  "params_M": 3.01,
+  "gflops": 8.2,
+  "params_M_fused": 3.01,
+  "gflops_fused": 8.1
+ },
+ "yolov10n": {
+  "params_M": 2.71,
+  "gflops": 8.5,
+  "params_M_fused": 2.27,
+  "gflops_fused": 6.6
+ },
+ "yolo12n": {
+  "params_M": 2.57,
+  "gflops": 7.5,
+  "params_M_fused": 2.56,
+  "gflops_fused": 7.3
+ },
+ "yolov9t": {
+  "params_M": 2.01,
+  "gflops": 7.9,
+  "params_M_fused": 1.97,
+  "gflops_fused": 7.6
+ },
+ "yolov5nu": {
+  "params_M": 2.51,
+  "gflops": 7.2,
+  "params_M_fused": 2.51,
+  "gflops_fused": 7.1
+ },
+ "rtdetr-l": {
+  "params_M": 32.83,
+  "gflops": 109.9
+ },
+ "note": "13 classes, 640 px input; unfused as built for training, fused as used for inference"
+}
