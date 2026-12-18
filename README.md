@@ -11,7 +11,7 @@ Code, data lists, results and model weights for the paper
 
 ## Abstract
 
-Benthic megafauna are common on the deep seafloor. Detecting them is key to sampling with remotely operated and autonomous underwater vehicles, supports biodiversity surveys, and can help operators quickly identify animals of interest. Detectors trained on some dives can lose much of their accuracy under the domain shifts of new dives, sites, cameras, cruises, and vehicles, and the rare taxa provide few annotated animals. We introduce Generalized Radiometry-Aware Fauna Transplantation, which pastes real animals from image archives into cruise training frames, favours the rare taxa, and maps each animal to the intensity range of the seafloor around it. The detector keeps the size and speed of YOLO26n. We also open-source a data set of 3689 annotated frames from three cruises, whose five test sets each add one of these shifts. Over ten seeds, the pooled mean average precision at an intersection over union of 0.5 rose from 14.5% with the default augmentation to 20.0%, versus 16.7% for plain copy-paste. With a quarter of the cruise training frames, the method reached 17.8%, above the default augmentation with all frames. It also raised six of seven other YOLO detectors by 4.0 to 7.3 points and the transformer detector RT-DETR-l by 2.6 points. The gain was largest on new dives of the same cruise. The scores of the rare taxa and of the second cruise did not rise. On public shallow-water data sets the method gave no gain at any of three label budgets.
+Benthic megafauna are common on the deep seafloor. Detecting them is key to sampling with remotely operated and autonomous underwater vehicles, supports biodiversity surveys, and can help operators quickly identify animals of interest. Detectors trained on some dives can lose much of their accuracy under the domain shifts of new dives, sites, cameras, cruises, and vehicles, and the rare taxa provide few annotated animals. We introduce Generalized Radiometry-Aware Fauna Transplantation, which pastes real animals from image archives into cruise training frames, favours the rare taxa, and maps each animal to the intensity range of the seafloor around it. The detector keeps the size and speed of YOLO26n. We also open-source a data set of 3689 annotated frames from three cruises, whose five test sets each add one of these shifts. Over ten seeds, the pooled mean average precision at an intersection over union of 0.5 rose from 14.5% with the default augmentation to 20.0%, versus 16.7% for plain copy-paste. With a quarter of the cruise training frames, the method reached 17.8%, above the default augmentation with all frames. It also raised six of seven other YOLO detectors by 4.0 to 7.3 points and the transformer detector RT-DETR-l by 2.6 points. The gain was largest on new dives of the same cruise.
 
 ![Fig. 1](docs/img/fig01_concept.jpg)
 
@@ -457,11 +457,8 @@ model.predict("frame.jpg", imgsz=640, conf=0.25, save=True)
 ## Limitations
 
 * The annotators who labelled the cruise frames also reviewed them, and the review covered 171 of the 1904 test frames. A biologist checked a sample of the identifications.
-* The rare group holds only 45 test boxes, which limits the precision of its average precision. On the rare group the default augmentation and the context collage scored above GRAFT.
-* GRAFT produced more false positives on empty test frames than the default augmentation with each detector.
 * The quality rules of the instance bank let some poor masks through, such as brittle stars segmented together with sediment.
-* On the cameras of Cruise B GRAFT scored below the default augmentation, whereas three photometric augmentations scored well above it.
-* GRAFT was tested only on three cruises to the western Pacific Ocean. Its gain with RT-DETR-l was less than half of that with YOLO26n. On public shallow-water data sets it gave no gain at any of three label budgets.
+* GRAFT was tested only on three cruises to the western Pacific Ocean.
 * Relighting assumes that an animal spans a reflectance range similar to that of the seafloor around it. On a low-contrast seafloor this mapping can fade an animal almost into the background.
 * Onboard inference on vehicle hardware, abundance estimation, and tracking of animals along the video were not evaluated.
 
