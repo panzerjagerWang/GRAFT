@@ -14,6 +14,10 @@ Experiments (the run folders are <project>/<experiment>/<run name>_s<seed>):
   detectors   seven other YOLO detectors and RT-DETR-l with both augmentations, seeds 0 to 2 (Table VII)
   public      DUO, RUOD and UDD with three shares of the DUO training images, seeds 0 to 2 (Table VIII); --root and --bank are the
               folders written by build_public.py and pub_cap.py
+  scarce      DUO with one class reduced to ten boxes and the J-EDI archive, six methods, seeds 0 to 4, and the series with 30
+              and 100 starfish boxes, seeds 0 to 2 (Table VIII); --root and --bank are the folders written by build_scarce.py
+  scarce_ruod the same setting with RUOD as the target data set, three methods, seeds 0 to 4 (Table VIII); --bank is the second
+              bank written by build_scarce.py (bank_scarce_ruod)
 
 The configurations of the methods are in methods.json.  A run whose folder holds done.json is skipped by the training scripts.
 """
@@ -36,7 +40,7 @@ def command(a, script, method, name, seed, train, val, predict, project, model='
             f'--model {model} --epochs 100 --project {a.project}/{project} --aug {c["aug"]}')
     if c['aug'] != 'base':
         args = dict(c['args'])
-        if a.experiment == 'public' and c['aug'] == 'graft':
+        if a.experiment in ('public', 'scarce', 'scarce_ruod') and c['aug'] == 'graft':
             args.setdefault('avoid_gear', False)     # the public images have no equipment masks
         args = {'bank': a.bank, **({'graft': args} if '+' in c['aug'] else args)}
         line += " --aug-args '" + json.dumps(args, separators=(',', ':')) + "'"
@@ -89,14 +93,28 @@ def lines(a):
                 for m in ('B0_base', 'B3_naive_paste', 'GRAFT_s'):
                     out.append(command(a, 'pub_train.py', m, f'p_{m}{p}', s, f'duo_train{p},oc_ruod_train', 'oc_val',
                                        'duo_test,oc_ruod_test,udd_test', 'public'))
+    elif e == 'scarce':
+        for c in ('sta', 'ech', 'hol'):
+            for s in range(5):
+                for m in ('B0_base', 'B11_rfs_paste', 'B10_context_collage', 'B3_naive_paste', 'GRAFT_s_norelight', 'GRAFT_s'):
+                    out.append(command(a, 'scarce_train.py', m, f'k_{m}_r{c}', s, f'duo_rare_{c},oc_train', 'oc_val', 'duo_test', 'scarce'))
+        for n in ('n30', 'n100'):
+            for s in range(3):
+                for m in ('B0_base', 'GRAFT_s'):
+                    out.append(command(a, 'scarce_train.py', m, f'k_{m}_rsta_{n}', s, f'duo_rare_sta_{n},oc_train', 'oc_val', 'duo_test', 'scarce'))
+    elif e == 'scarce_ruod':
+        for c in ('sta', 'ech', 'hol'):
+            for s in range(5):
+                for m in ('B0_base', 'B3_naive_paste', 'GRAFT_s'):
+                    out.append(command(a, 'scarce_train.py', m, f'k2_{m}_r{c}', s, f'ruod_rare_{c},oc_train', 'oc_val', 'ruod_test', 'scarce_ruod'))
     return out
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--experiment', required=True, choices=['cv', 'test', 'test_more', 'components', 'budget', 'detectors', 'public'])
-    ap.add_argument('--root', default='data', help='data folder (data_pub for the public experiment)')
-    ap.add_argument('--bank', default='bank', help='instance bank at the training scale (bank_pub for the public experiment)')
+    ap.add_argument('--experiment', required=True, choices=['cv', 'test', 'test_more', 'components', 'budget', 'detectors', 'public', 'scarce', 'scarce_ruod'])
+    ap.add_argument('--root', default='data', help='data folder (data_pub for the public experiment, data_scarce for the scarce-class setting)')
+    ap.add_argument('--bank', default='bank', help='instance bank at the training scale (bank_pub for the public experiment, bank_scarce for the scarce-class setting)')
     ap.add_argument('--project', default='runs')
     a = ap.parse_args()
     print('\n'.join(lines(a)))

@@ -10,7 +10,9 @@ Table V     AP50 of each taxon                                                  
 Table VI    in-situ labels, imaging-condition subsets, archive test set         test_extra_boot0.csv, test_boot0.csv
 Table VII   label budget and other detectors                                    e4_boot0.csv, e5_boot0.csv, test_boot0.csv,
                                                                                 latency.json, detector_size.json
-Table VIII  public data sets                                                    pub_boot0.csv
+Table VIII  public data sets with a scarce class, J-EDI as the archive           scarce_boot0.csv, scarce_ruod_boot0.csv
+Section V-F public data sets with RUOD as the archive (text of the first        pub_boot0.csv
+            setting; full table in the supplement)
 
 Every value is a mean over the seeds of the row, with the standard deviation over seeds (n - 1) where the paper gives one.
 The scores in the csv files are fractions and are printed in percent.
@@ -158,8 +160,28 @@ def tables(R):
             for lst in ('duo_test', 'oc_ruod_test', 'udd_test'):
                 r += [pm(ms(pub[(k + suf, lst)], 'mAP50')), f'{ms(pub[(k + suf, lst)], "mAP")[0]:.1f}']
             rows.append(r)
-    table('Table VIII. YOLO26n on three public test sets over three seeds (DUO as the target survey, RUOD as the archive)',
+    table('Section V-F, first setting. YOLO26n on three public test sets over three seeds (DUO as the target survey, RUOD as the archive)',
           ['Method', 'DUO AP50', 'DUO AP', 'RUOD AP50', 'RUOD AP', 'UDD AP50', 'UDD AP'], rows)
+
+    # Table VIII: AP50 of the class left with about ten boxes; a method is listed with the seeds it has for all three classes
+    classes = ('starfish', 'echinus', 'holothurian')
+    rows = []
+    for f, target in (('scarce_boot0.csv', 'DUO'), ('scarce_ruod_boot0.csv', 'RUOD')):
+        if not os.path.exists(os.path.join(R, f)):
+            continue
+        sc = {}
+        for r in csv.DictReader(open(os.path.join(R, f))):
+            if int(r['boxes']) == 10:
+                sc.setdefault((r['method'], r['scarce_class']), {})[int(r['seed'])] = {'AP50_scarce': float(r['AP50_scarce'])}
+        rows.append([target + ' as the target survey'] + [''] * 4)
+        for k in ('B0_base', 'B11_rfs_paste', 'B10_context_collage', 'B3_naive_paste', 'GRAFT_s_norelight', 'GRAFT_s'):
+            if not all((k, c) in sc for c in classes):
+                continue
+            n = sorted({len(sc[(k, c)]) for c in classes})
+            name = 'GRAFT without relighting' if k == 'GRAFT_s_norelight' else LABEL[k]
+            rows.append(['  ' + name, '/'.join(str(x) for x in n)] + [pm(ms(sc[(k, c)], 'AP50_scarce')) for c in classes])
+    if rows:
+        table('Table VIII. AP50 of the scarce class with J-EDI as the archive (YOLO26n)', ['Method', 'Seeds', 'Starfish', 'Echinus', 'Holothurian'], rows)
     return out
 
 

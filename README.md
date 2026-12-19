@@ -11,7 +11,7 @@ Code, data lists, results and model weights for the paper
 
 ## Abstract
 
-Benthic megafauna are common on the deep seafloor. Detecting them is key to sampling with remotely operated and autonomous underwater vehicles, supports biodiversity surveys, and can help operators quickly identify animals of interest. Detectors trained on some dives can lose much of their accuracy under the domain shifts of new dives, sites, cameras, cruises, and vehicles, and the rare taxa provide few annotated animals. We introduce Generalized Radiometry-Aware Fauna Transplantation, which pastes real animals from image archives into cruise training frames, favours the rare taxa, and maps each animal to the intensity range of the seafloor around it. The detector keeps the size and speed of YOLO26n. We also open-source a data set of 3689 annotated frames from three cruises, whose five test sets each add one of these shifts. Over ten seeds, the pooled mean average precision at an intersection over union of 0.5 rose from 14.5% with the default augmentation to 20.0%, versus 16.7% for plain copy-paste. With a quarter of the cruise training frames, the method reached 17.8%, above the default augmentation with all frames. It also raised six of seven other YOLO detectors by 4.0 to 7.3 points and the transformer detector RT-DETR-l by 2.6 points. The gain was largest on new dives of the same cruise.
+Benthic megafauna are common on the deep seafloor. Detecting them is key to sampling with remotely operated and autonomous underwater vehicles, supports biodiversity surveys, and can help operators quickly identify animals of interest. Detectors trained on some dives can lose much of their accuracy under the domain shifts of new dives, sites, cameras, cruises, and vehicles, and the rare taxa provide few annotated animals. We introduce Generalized Radiometry-Aware Fauna Transplantation, which pastes real animals from image archives into cruise training frames, favours the rare taxa, and maps each animal to the intensity range of the seafloor around it. The detector keeps the size and speed of YOLO26n. We also open-source a data set of 3689 annotated frames from three cruises, whose five test sets each add one of these shifts. Over ten seeds, the pooled mean average precision at an intersection over union of 0.5 rose from 14.5% with the default augmentation to 20.0%, versus 16.7% for plain copy-paste. With a quarter of the cruise training frames, the method reached 17.8%, above the default augmentation with all frames. It also raised six of seven other YOLO detectors by 4.0 to 7.3 points and the transformer detector RT-DETR-l by 2.6 points. The gain was largest on new dives of the same cruise. Gains also appeared on the public DUO and RUOD data sets with one class reduced to about ten boxes. On DUO its average precision rose from 6.3% to 29.6% for starfish and from 11.4% to 27.6% for echinus.
 
 ![Fig. 1](docs/img/fig01_concept.jpg)
 
@@ -24,7 +24,7 @@ The repository is laid out so that each result of the paper can be checked at on
 | Level | What it reproduces | What it needs |
 |---|---|---|
 | 1. Tables from the per-run scores | Tables II to VIII from the scores of every run in `results/` | Python only, a few seconds |
-| 2. Public data sets | Table VIII from the downloads of DUO, RUOD and UDD: data preparation, instance bank, 27 training runs, scoring | one GPU with 12 GB |
+| 2. Public data sets | The first public setting of Section V-F from the downloads of DUO, RUOD and UDD: data preparation, instance bank, 27 training runs, scoring | one GPU with 12 GB |
 | 3. Cruise experiments | All other tables and figures: instance bank, training, scoring, statistics and analyses | the cruise frames and the archive set |
 
 Level 1 needs no data and no GPU. It prints every result table of the paper from the per-run scores, which are stored for each method and seed.
@@ -34,7 +34,7 @@ git clone https://github.com/panzerjagerWang/GRAFT && cd GRAFT
 python code/paper_tables.py
 ```
 
-Level 2 uses only public data. The splits of the paper are in `data/public_lists`, and `code/build_public.py` builds the data folder from the three downloads. The commands are in the section on usage.
+Level 2 uses only public data. The splits of the paper are in `data/public_lists`, and `code/build_public.py` builds the data folder from the three downloads. The commands are in the section on usage. The setting with a scarce class of Table VIII adds the archive set and its instance bank to these downloads, so its training belongs to level 3. Its per-run scores are in `results/scarce_boot0.csv` and `results/scarce_ruod_boot0.csv`.
 
 Level 3 needs the cruise frames. They and their annotations will be released on the project page. Until then they are available from the corresponding authors on reasonable request. The split lists, the method configurations, the commands of every run, and the per-run scores are already here.
 
@@ -230,7 +230,26 @@ With GRAFT, six of the seven other YOLO detectors gained between 4.0 points with
 
 ### Public data sets
 
-*Table VIII. YOLO26n on three public test sets over three seeds (DUO as the target survey, RUOD as the archive)*
+The comparison was repeated on public data in two settings, with DUO as the target survey. The public sets share images, so a difference hash removed 1197 DUO and 352 RUOD training images that matched a test image. The detector, the training recipe, and the parameters of GRAFT were those of the cruise experiments.
+
+*Table VIII. AP50 of the scarce class on the test set of the target data set, with J-EDI as the archive, YOLO26n, five seeds*
+
+| Method | Starfish | Echinus | Holothurian |
+|---|---|---|---|
+| DUO as the target survey |  |  |  |
+| &nbsp;&nbsp;Default | 6.3 ± 1.0 | 11.4 ± 1.9 | 1.6 ± 0.3 |
+| &nbsp;&nbsp;Copy-paste | 10.1 ± 1.5 | 20.7 ± 2.4 | 2.5 ± 1.0 |
+| &nbsp;&nbsp;GRAFT | 29.6 ± 1.0 | 27.6 ± 1.8 | 2.1 ± 0.2 |
+| RUOD as the target survey |  |  |  |
+| &nbsp;&nbsp;Default | 8.2 ± 2.3 | 18.2 ± 1.8 | 13.2 ± 1.0 |
+| &nbsp;&nbsp;Copy-paste | 12.5 ± 2.5 | 26.7 ± 3.0 | 13.3 ± 0.8 |
+| &nbsp;&nbsp;GRAFT | 35.1 ± 1.5 | 25.9 ± 2.6 | 20.6 ± 0.5 |
+
+In the setting of Table VIII the archive came from other cameras and one class was scarce in the target survey, as the sea stars were in the cruise frames. The archive was the J-EDI archive of the cruise experiments, which holds 172 cut-outs of sea stars, 103 of sea urchins, and 134 of sea cucumbers. For each of the classes starfish, echinus, and holothurian, every DUO training image that shows the class was removed, and images were returned until the class had ten boxes. Only these three taxa were pasted, and the detector kept the 13 taxa of the cruise experiments. With ten starfish boxes the default augmentation reached 6.3%, plain copy-paste 10.1%, and GRAFT 29.6%. With ten echinus boxes they reached 11.4%, 20.7%, and 27.6%. On both classes GRAFT exceeded the other two methods in Welch tests with the Holm correction over the six tests (p < 0.01). With ten holothurian boxes no method exceeded 3%.
+
+RUOD then took the role of the target survey to test this result on a second data set, with the same archive, rule, methods, and parameters. The rule left 11 starfish, 11 echinus, or 17 holothurian boxes in its 2511 training images. The expected gains were written down before these runs. On the RUOD test set GRAFT raised the AP50 of starfish from 8.2% to 35.1% and that of echinus from 18.2% to 25.9%. It exceeded the default augmentation on both classes and plain copy-paste on starfish (p < 0.01). On echinus plain copy-paste reached 26.7%, which is within the spread of the seeds of GRAFT. For holothurian GRAFT reached 20.6% against 13.2% with the default augmentation and 13.3% with plain copy-paste, a gain that had not been expected. In all six cases the AP50 of the other two classes did not fall.
+
+*Section V-F, first setting. YOLO26n on three public test sets over three seeds (DUO as the target survey, RUOD as the archive)*
 
 | Method | DUO AP50 | DUO AP | RUOD AP50 | RUOD AP | UDD AP50 | UDD AP |
 |---|---|---|---|---|---|---|
@@ -247,9 +266,7 @@ With GRAFT, six of the seven other YOLO detectors gained between 4.0 points with
 | &nbsp;&nbsp;Copy-paste | 82.2 ± 0.1 | 62.6 | 84.9 ± 0.0 | 50.1 | 56.7 ± 2.3 | 25.6 |
 | &nbsp;&nbsp;GRAFT | 81.5 ± 0.4 | 62.0 | 85.2 ± 0.2 | 50.1 | 55.2 ± 0.1 | 25.1 |
 
-The comparison was repeated on public shallow-water data sets. DUO took the role of the target survey and RUOD that of the archive, with the four classes of DUO. The public sets share images, so a difference hash removed 1197 DUO and 352 RUOD training images that matched a test image. The detector was trained on the remaining 5474 DUO training images and on 2511 RUOD training images with these classes, and the instance bank held 21 968 SAM 2.1 cut-outs. The detector, the training recipe, and the parameters of GRAFT were those of the cruise experiments.
-
-GRAFT did not raise the scores on these data sets at any label budget. At each budget the three methods lay within 0.7 points of AP50 on the DUO test set and within 0.5 points on the RUOD test images. On UDD GRAFT scored 1.9 points below the default augmentation with all DUO training images and 4.4 points below it with 10% of them. The scallop caused these differences. It is the scarcest class of DUO, so scarcity sampling made it half of all pasted animals. UDD shares footage with DUO, so it is not an independent survey. The DUO scores are not comparable with published ones, because the removed duplicates shortened the training set.
+In the first setting RUOD was the archive, and it shows the same kind of shallow seabed as DUO. The detector was trained on the remaining 5474 DUO training images and on 2511 RUOD training images with the four classes of DUO, and the instance bank held 21 968 SAM 2.1 cut-outs. Here the archive frames in the training set already showed every class under the lighting of the target images. At each budget the three methods lay within 0.7 points of AP50 on the DUO test set and within 0.5 points on the RUOD test images. On UDD GRAFT scored 1.9 points below the default augmentation with all DUO training images and 4.4 points below it with 10% of them. The scallop caused these differences. It is the scarcest class of DUO, so scarcity sampling made it half of all pasted animals. UDD shares footage with DUO, so it is not an independent survey. The DUO scores are not comparable with published ones, because the removed duplicates shortened the training set.
 
 ### Training cost
 
@@ -260,6 +277,8 @@ At its training probability GRAFT added 3.1 ms of processor time to a training f
 The methods were compared first by cross-validation over the eight training dives and then on the test sets. The training and test dives were fixed before any annotation. Rules fixed before the cross-validation decided which components and extensions stayed in GRAFT and which three existing augmentations went on to the test sets with the default augmentation. The planned comparisons set GRAFT against the default augmentation, against the existing augmentation with the highest mean test score, and against plain copy-paste, each with a Welch *t*-test over the 10 seeds and Holm correction. No checkpoint was selected on any test set.
 
 The label budget and the detectors YOLO26s, YOLO11n, YOLOv8n and YOLOv10n are descriptive experiments. After the test comparison, further runs were scored on the test sets. They cover the other seven augmentations, GRAFT with one component changed, the detectors YOLO12n, YOLOv9t, YOLOv5nu and RT-DETR-l, and the public data sets. GRAFT followed by the generic photometric augmentation was added once the first of these scores were known. The 10% and 25% budgets of the public data sets were added after the first seed with all DUO training images was scored. These additions are descriptive and carry no significance test.
+
+The public setting with a scarce class was defined after the first public setting had been scored. Its classes, its three methods, and its tests were written down before its runs. For each scarce class GRAFT was compared with the default augmentation and with plain copy-paste by Welch *t*-tests over five seeds, with Holm correction over the six tests. The same setting with RUOD as the target data set followed as a confirmation. Its design, the three methods, the tests, and the expected gains were written down before its runs. The expected gains were at least 10 points over the default augmentation and 5 points over plain copy-paste for starfish, at least 5 points over the default augmentation for echinus, and no gain for holothurian.
 
 ## Data
 
@@ -302,7 +321,7 @@ This repository holds the split lists in `data/lists`, one frame name per line, 
 | `test_T1` to `test_T5`, `test_cruise` | 523, 349, 223, 406, 403; 1904 | test sets and their union |
 | `cond_dark`, `cond_lowcontrast`, `cond_blur` | 476 each | darkest quarter, quarter with the lowest RMS contrast and quarter with the lowest variance of the Laplacian of the pooled test frames |
 | `oc_train`, `oc_val`, `oc_test` | 4050, 507, 505 | archive set |
-| `data/public_lists/*` |  | splits of DUO, RUOD and UDD for Table VIII |
+| `data/public_lists/*` |  | splits of DUO, RUOD and UDD for Section V-F; `duo_rare_*` and `ruod_rare_*` are the training lists with a scarce class (Table VIII) |
 
 ## Per-run scores
 
@@ -317,7 +336,9 @@ Every table of the paper is a mean over the runs listed in [results/](results). 
 | `e5_boot0.csv` | eight other detectors, seeds 0 to 2 | same columns |
 | `test_extra_boot0.csv` | all test runs of YOLO26n | mAP75, precision and recall at a confidence threshold of 0.25; for the five methods also the mAP50 on the in-situ labels and on the dark, low-contrast and blurred quarters |
 | `cv_boot0.csv` | cross-validation, seeds 0 to 2 or seed 0 | mAP50 of each fold model on its held-out dives |
-| `pub_boot0.csv` | public data sets, seeds 0 to 2 | one row per run and test list: AP50 and AP of each class, their means, precision and recall |
+| `pub_boot0.csv` | public data sets with RUOD as the archive, seeds 0 to 2 | one row per run and test list: AP50 and AP of each class, their means, precision and recall |
+| `scarce_boot0.csv` | public data sets with a scarce class and the J-EDI archive, seeds 0 to 4 | one row per run: AP50 of the scarce class, of starfish, echinus and holothurian, and the mean of the two other classes on the DUO test set |
+| `scarce_ruod_boot0.csv` | the same setting with RUOD as the target data set, seeds 0 to 4 | same columns, on the RUOD test images |
 | `e2_stats.json` | five methods, seeds 0 to 9 | planned comparisons (Welch *t*-test, Holm correction) and 95% bootstrap intervals |
 | `latency.json`, `detector_size.json`, `training_cost.json` |  | time per frame, parameters and FLOPs of each detector; epoch time and processor time of each augmentation |
 | `pr_confusion.json`, `frame_diff.json`, `cam_energy.json`, `range_check.json` |  | values behind Figs. 10 and 11, the per-frame comparison of Fig. 9, the heat shares of Fig. 12 and the range check of Fig. 5 |
@@ -326,7 +347,7 @@ Every table of the paper is a mean over the runs listed in [results/](results). 
 
 | Path | Content |
 |---|---|
-| `code/paper_tables.py` | prints Tables II to VIII from `results/` |
+| `code/paper_tables.py` | prints Tables II to VIII and the first public setting of Section V-F from `results/` |
 | `code/methods.json`, `code/jobs.py` | configuration of every method, and the training commands of every experiment |
 | `code/train.py`, `code/train_rtdetr.py` | training with one augmentation and prediction of the evaluation lists, for the YOLO detectors and for RT-DETR-l |
 | `code/augment.py`, `code/aug_methods.py` | GRAFT and the compared augmentations, inserted into the Ultralytics data pipeline before mosaic |
@@ -336,6 +357,7 @@ Every table of the paper is a mean over the runs listed in [results/](results). 
 | `code/pr_confusion.py`, `code/frame_diff.py`, `code/gradcam.py`, `code/range_check.py` | analyses behind Figs. 5 and 9 to 12 |
 | `code/latency.py`, `code/aug_timing.py` | time per frame of each detector, processor time of each augmentation |
 | `code/build_public.py`, `code/pub_bank.py`, `code/pub_cap.py`, `code/pub_train.py`, `code/pub_eval.py` | the experiment on DUO, RUOD and UDD |
+| `code/build_scarce.py`, `code/scarce_train.py`, `code/scarce_eval.py` | the public setting with a scarce class and the J-EDI archive (Table VIII) |
 | `code/aug_samples.py` | sample sheets of an augmentation |
 | `data/` | split lists and evaluation classes |
 | `results/` | per-run scores |
@@ -357,7 +379,7 @@ pip install -r requirements.txt
 python code/paper_tables.py
 ```
 
-### Public data sets (Table VIII)
+### Public data sets with RUOD as the archive (Section V-F, first setting)
 
 Download DUO, RUOD and UDD from their authors and arrange each as the first lines of `code/build_public.py` describe. The script writes the data folder with the splits of the paper. With `--check-duplicates` it also recomputes the duplicate images from the downloads.
 
@@ -372,6 +394,22 @@ python code/pub_eval.py --root data_pub --runs runs/public --out results/my_pub_
 ```
 
 `pub_cap.py` keeps at most 3000 instances per source and class. In the paper the bank held 21 968 instances, with 3000 of each class from RUOD and 3000, 3000, 968 and 3000 holothurians, echini, scallops and starfish from DUO. A run with all DUO training images took about 45 minutes on the RTX 5070.
+
+### Public data sets with a scarce class (Table VIII)
+
+The setting needs the folders of the public experiment above (`data_pub`, `bank_pub`) and those of the cruise experiments with the archive set (`data`, `bank`). `code/build_scarce.py` writes the data folder and one instance bank for each target data set. The training lists with a scarce class are in `data/public_lists`.
+
+```bash
+python code/build_scarce.py --pub data_pub --base data --pub-bank bank_pub --base-bank bank --out data_scarce --bank bank_scarce --bank-ruod bank_scarce_ruod
+python code/jobs.py --experiment scarce --root data_scarce --bank bank_scarce > jobs_scarce.sh
+bash jobs_scarce.sh
+python code/scarce_eval.py --root data_scarce --runs runs/scarce --out results/my_scarce_boot0.csv
+python code/jobs.py --experiment scarce_ruod --root data_scarce --bank bank_scarce_ruod > jobs_scarce_ruod.sh
+bash jobs_scarce_ruod.sh
+python code/scarce_eval.py --root data_scarce --runs runs/scarce_ruod --target ruod --out results/my_scarce_ruod_boot0.csv
+```
+
+The 102 runs with DUO as the target are the six methods with five seeds for each scarce class and the series with 30 and 100 starfish boxes. Table VIII needs the default augmentation, copy-paste and GRAFT. A run took about 30 minutes on the RTX 5070.
 
 ### Cruise experiments
 
@@ -416,7 +454,9 @@ python code/train.py --root data --train cruise_trainval,oc_train --val oc_val \
 | Components and GRAFT + photometric | `--experiment components` | 18 | IV |
 | Label budget | `--experiment budget` | 30 | VII |
 | Other detectors | `--experiment detectors` | 48 | VII |
-| Public data sets | `--experiment public --root data_pub --bank bank_pub` | 27 | VIII |
+| Public data sets, RUOD as the archive | `--experiment public --root data_pub --bank bank_pub` | 27 | Section V-F |
+| Public data sets, scarce class | `--experiment scarce --root data_scarce --bank bank_scarce` | 102 | VIII |
+| Public data sets, scarce class, RUOD as the target | `--experiment scarce_ruod --root data_scarce --bank bank_scarce_ruod` | 45 | VIII |
 
 Each run writes `runs/<experiment>/<name>_s<seed>/` with the weights of the last epoch, `pred_<list>.json` for each predicted list and `done.json`. A run with a `done.json` is skipped. The extensions with real marine snow and with equipment distractors read the folders `snow/` and `gear/` of the instance bank, and the temporal-neighbour extension reads the neighbour frames. These files are derived from the cruise video and are not in this repository.
 
@@ -458,7 +498,7 @@ model.predict("frame.jpg", imgsz=640, conf=0.25, save=True)
 
 * The annotators who labelled the cruise frames also reviewed them, and the review covered 171 of the 1904 test frames. A biologist checked a sample of the identifications.
 * The quality rules of the instance bank let some poor masks through, such as brittle stars segmented together with sediment.
-* GRAFT was tested only on three cruises to the western Pacific Ocean.
+* The cruise experiments covered three cruises to the western Pacific Ocean, and the public tests covered two shallow-water data sets with three scarce classes.
 * Relighting assumes that an animal spans a reflectance range similar to that of the seafloor around it. On a low-contrast seafloor this mapping can fade an animal almost into the background.
 * Onboard inference on vehicle hardware, abundance estimation, and tracking of animals along the video were not evaluated.
 
