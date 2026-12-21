@@ -11,8 +11,10 @@ Table VI    in-situ labels, imaging-condition subsets, archive test set         
 Table VII   label budget and other detectors                                    e4_boot0.csv, e5_boot0.csv, test_boot0.csv,
                                                                                 latency.json, detector_size.json
 Table VIII  public data sets with a scarce class, J-EDI as the archive           scarce_boot0.csv, scarce_ruod_boot0.csv
-Section V-F public data sets with RUOD as the archive (text of the first        pub_boot0.csv
-            setting; full table in the supplement)
+Section V-F further runs on the starfish of DUO (more boxes, fewer cut-outs,     scarce_boot0.csv
+            other pasting methods, other detectors)
+Section VI  public data sets with RUOD as the archive (influence of the          pub_boot0.csv
+            archive; full table in the supplement)
 
 Every value is a mean over the seeds of the row, with the standard deviation over seeds (n - 1) where the paper gives one.
 The scores in the csv files are fractions and are printed in percent.
@@ -160,28 +162,36 @@ def tables(R):
             for lst in ('duo_test', 'oc_ruod_test', 'udd_test'):
                 r += [pm(ms(pub[(k + suf, lst)], 'mAP50')), f'{ms(pub[(k + suf, lst)], "mAP")[0]:.1f}']
             rows.append(r)
-    table('Section V-F, first setting. YOLO26n on three public test sets over three seeds (DUO as the target survey, RUOD as the archive)',
+    table('Section VI-C. YOLO26n on three public test sets over three seeds (DUO as the target survey, RUOD as the archive)',
           ['Method', 'DUO AP50', 'DUO AP', 'RUOD AP50', 'RUOD AP', 'UDD AP50', 'UDD AP'], rows)
 
-    # Table VIII: AP50 of the class left with about ten boxes; a method is listed with the seeds it has for all three classes
+    # Table VIII: AP50 of the class left with about ten boxes, five seeds; and the descriptive runs on the starfish of DUO
     classes = ('starfish', 'echinus', 'holothurian')
-    rows = []
+    rows, sc_duo = [], {}
     for f, target in (('scarce_boot0.csv', 'DUO'), ('scarce_ruod_boot0.csv', 'RUOD')):
         if not os.path.exists(os.path.join(R, f)):
             continue
         sc = {}
         for r in csv.DictReader(open(os.path.join(R, f))):
-            if int(r['boxes']) == 10:
-                sc.setdefault((r['method'], r['scarce_class']), {})[int(r['seed'])] = {'AP50_scarce': float(r['AP50_scarce'])}
-        rows.append([target + ' as the target survey'] + [''] * 4)
-        for k in ('B0_base', 'B11_rfs_paste', 'B10_context_collage', 'B3_naive_paste', 'GRAFT_s_norelight', 'GRAFT_s'):
-            if not all((k, c) in sc for c in classes):
-                continue
-            n = sorted({len(sc[(k, c)]) for c in classes})
-            name = 'GRAFT without relighting' if k == 'GRAFT_s_norelight' else LABEL[k]
-            rows.append(['  ' + name, '/'.join(str(x) for x in n)] + [pm(ms(sc[(k, c)], 'AP50_scarce')) for c in classes])
+            sc.setdefault((r['method'], r['scarce_class'], int(r['boxes'])), {})[int(r['seed'])] = {'AP50_scarce': float(r['AP50_scarce'])}
+        if target == 'DUO':
+            sc_duo = sc
+        for n, k in enumerate(('B0_base', 'B3_naive_paste', 'GRAFT_s')):
+            assert all(len(sc[(k, c, 10)]) == 5 for c in classes), (target, k)
+            rows.append([target if n == 0 else '', LABEL[k]] + [pm(ms(sc[(k, c, 10)], 'AP50_scarce')) for c in classes])
     if rows:
-        table('Table VIII. AP50 of the scarce class with J-EDI as the archive (YOLO26n)', ['Method', 'Seeds', 'Starfish', 'Echinus', 'Holothurian'], rows)
+        table('Table VIII. AP50 of the scarce class of each column on the test set of the target data set, with J-EDI as the archive (YOLO26n, five seeds)',
+              ['Target', 'Method', 'Starfish', 'Echinus', 'Holothurian'], rows)
+    more = [('Default, 30 starfish boxes', 'B0_base', 30), ('GRAFT, 30 starfish boxes', 'GRAFT_s', 30), ('Default, 100 starfish boxes', 'B0_base', 100),
+            ('GRAFT, 100 starfish boxes', 'GRAFT_s', 100), ('GRAFT with 20 archive cut-outs of sea stars', 'GRAFT_s_a20', 10),
+            ('GRAFT with 50 archive cut-outs of sea stars', 'GRAFT_s_a50', 10), ('RFS + paste', 'B11_rfs_paste', 10), ('Collage', 'B10_context_collage', 10),
+            ('GRAFT without relighting', 'GRAFT_s_norelight', 10), ('GRAFT + generic photometric', 'GRAFT_s_photo', 10),
+            ('YOLO11n, Default', 'B0_base_yolo11n', 10), ('YOLO11n, GRAFT', 'GRAFT_s_yolo11n', 10), ('YOLOv8n, Default', 'B0_base_yolov8n', 10),
+            ('YOLOv8n, GRAFT', 'GRAFT_s_yolov8n', 10)]
+    rows = [[name, str(len(sc_duo[(k, 'starfish', n)])), pm(ms(sc_duo[(k, 'starfish', n)], 'AP50_scarce'))] for name, k, n in more if (k, 'starfish', n) in sc_duo]
+    if rows:
+        table('Section V-F, further runs. AP50 of starfish on the DUO test set with J-EDI as the archive (ten starfish boxes unless stated)',
+              ['Run', 'Seeds', 'AP50'], rows)
     return out
 
 
