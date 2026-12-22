@@ -25,7 +25,7 @@ import evaluate as ev
 
 RARE = dict(sta='seastar', ech='urchin', hol='cucumber')
 DUO = dict(sta='starfish', ech='echinus', hol='holothurian')
-ORDER = ['B0_base', 'B11_rfs_paste', 'B10_context_collage', 'B3_naive_paste', 'GRAFT_s_norelight', 'GRAFT_s']
+ORDER = ['B0_base', 'B6_photo', 'B11_rfs_paste', 'B10_context_collage', 'B3_naive_paste', 'GRAFT_s_norelight', 'GRAFT_s', 'GRAFT_s_photo']
 
 
 def holm(p):

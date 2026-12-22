@@ -110,7 +110,7 @@ With GRAFT, the pooled test mAP50 of YOLO26n rose from 14.5 with the default aug
 
 Per test set, the highest mAP50 on T1, T2, and T5 came with GRAFT. The margin over the best other method was 4.0 points on the new dives of T1 and 3.1 points on the new vehicle of T5. None of the five methods exceeded 6.1 points on Cruise B of T4.
 
-The middle block of Table IV lists the other seven augmentations on seeds 0 to 2. Their pooled test mAP50 lay between 14.0 and 17.7 points. On Cruise B of T4 the generic photometric augmentation, AmpMix, and LumiAug scored 19.7, 19.4, and 15.5 points. Applying the generic photometric augmentation after the pasting of GRAFT scored 22.4 points on the pooled test frames and 18.1 points on Cruise B. On the scarce starfish and echinus of the public DUO data set the same combination scored 37.0% and 30.6%, against 29.2% and 26.8% for GRAFT alone on the same seeds.
+The middle block of Table IV lists the other seven augmentations on seeds 0 to 2. Their pooled test mAP50 lay between 14.0 and 17.7 points. On Cruise B of T4 the generic photometric augmentation, AmpMix, and LumiAug scored 19.7, 19.4, and 15.5 points. Applying the generic photometric augmentation after the pasting of GRAFT scored 22.4 points on the pooled test frames and 18.1 points on Cruise B. In Table VIII the same combination added 7.9 and 6.4 points on the scarce starfish of DUO and RUOD. For a survey whose overall colour differs from the training frames, this step can follow GRAFT.
 
 ![Fig. 7](docs/img/fig07_results.png)
 
@@ -235,15 +235,19 @@ With GRAFT, six of the seven other YOLO detectors gained between 4.0 points with
 | Target | Method | Starfish | Echinus | Holothurian |
 |---|---|---|---|---|
 | DUO | Default | 6.3 ± 1.0 | 11.4 ± 1.9 | 1.6 ± 0.3 |
+|  | Generic photometric | 7.7 ± 1.9 | 11.3 ± 1.2 | 1.2 ± 0.5 |
 |  | Copy-paste | 10.1 ± 1.5 | 20.7 ± 2.4 | 2.5 ± 1.0 |
 |  | GRAFT | 29.6 ± 1.0 | 27.6 ± 1.8 | 2.1 ± 0.2 |
+|  | GRAFT + photometric | 37.5 ± 1.0 | 30.5 ± 0.5 | 3.0 ± 0.5 |
 | RUOD | Default | 8.2 ± 2.3 | 18.2 ± 1.8 | 13.2 ± 1.0 |
+|  | Generic photometric | 9.4 ± 2.9 | 20.9 ± 3.8 | 14.7 ± 1.0 |
 |  | Copy-paste | 12.5 ± 2.5 | 26.7 ± 3.0 | 13.3 ± 0.8 |
 |  | GRAFT | 35.1 ± 1.5 | 25.9 ± 2.6 | 20.6 ± 0.5 |
+|  | GRAFT + photometric | 41.5 ± 2.0 | 29.0 ± 1.7 | 24.3 ± 0.7 |
 
 The comparison was repeated on public data. DUO and RUOD took the role of the target survey in turn, with the classes holothurian, echinus, scallop, and starfish. The archive was the J-EDI archive of the cruise experiments, so it came from other cameras than the target images. It holds 172 cut-outs of sea stars, 103 of sea urchins, and 134 of sea cucumbers. One class at a time was made scarce in the target survey, as the sea stars were in the cruise frames: every training image that shows the class was removed, and images were returned until the class had ten boxes. The training recipe and the parameters of GRAFT were those of the cruise experiments.
 
-With ten starfish boxes in DUO the default augmentation reached 6.3%, plain copy-paste 10.1%, and GRAFT 29.6%. With ten echinus boxes they reached 11.4%, 20.7%, and 27.6%. On both classes GRAFT exceeded the other two methods in Welch tests with the Holm correction (p < 0.01). RUOD then took the role of the target survey to test this result on a second data set, where the same rule left 11 starfish, 11 echinus, or 17 holothurian boxes. The expected gains were written down before these runs, and no parameter was changed. On the RUOD test set GRAFT raised the AP50 of starfish from 8.2% to 35.1% and that of echinus from 18.2% to 25.9%. For holothurian no gain had been expected, yet the AP50 rose from 13.2% to 20.6%. GRAFT exceeded the default augmentation on all three classes and plain copy-paste on starfish and holothurian (p < 0.01). In all six cases the AP50 of the other two classes did not fall.
+With ten starfish boxes in DUO the default augmentation reached 6.3%, plain copy-paste 10.1%, and GRAFT 29.6%. With ten echinus boxes they reached 11.4%, 20.7%, and 27.6%. On both classes GRAFT exceeded the other two methods in Welch tests with the Holm correction (p < 0.01). RUOD then took the role of the target survey to test this result on a second data set, where the same rule left 11 starfish, 11 echinus, or 17 holothurian boxes. The expected gains were written down before these runs, and no parameter was changed. On the RUOD test set GRAFT raised the AP50 of starfish from 8.2% to 35.1% and that of echinus from 18.2% to 25.9%. For holothurian no gain had been expected, yet the AP50 rose from 13.2% to 20.6%. GRAFT exceeded the default augmentation on all three classes and plain copy-paste on starfish and holothurian (p < 0.01). In all six cases the AP50 of the other two classes did not fall. The two photometric rows of Table VIII were added after these runs, with their tests fixed before their own runs. Alone, the generic photometric augmentation reached 7.7% and 9.4% on the starfish of DUO and RUOD. Applied after GRAFT it reached 37.5% and 41.5%. Both GRAFT and the combination exceeded the photometric augmentation alone on the starfish of both data sets (p < 0.001).
 
 *Further runs on the starfish of DUO with J-EDI as the archive: AP50 of starfish on the DUO test set, with ten starfish boxes unless stated.*
 
@@ -258,7 +262,6 @@ With ten starfish boxes in DUO the default augmentation reached 6.3%, plain copy
 | RFS + paste | 3 | 10.7 ± 1.9 |
 | Collage | 3 | 11.4 ± 0.6 |
 | GRAFT without relighting | 3 | 22.0 ± 0.3 |
-| GRAFT + generic photometric | 3 | 37.0 ± 0.7 |
 | YOLO11n, Default | 3 | 6.6 ± 2.5 |
 | YOLO11n, GRAFT | 3 | 32.9 ± 1.0 |
 | YOLOv8n, Default | 3 | 1.7 ± 0.5 |
@@ -311,7 +314,7 @@ The methods were compared first by cross-validation over the eight training dive
 
 The label budget and the detectors YOLO26s, YOLO11n, YOLOv8n and YOLOv10n are descriptive experiments. After the test comparison, further runs were scored on the test sets. They cover the other seven augmentations, GRAFT with one component changed, the detectors YOLO12n, YOLOv9t, YOLOv5nu and RT-DETR-l, and the public data sets. GRAFT followed by the generic photometric augmentation was added once the first of these scores were known. The 10% and 25% budgets of the public test with RUOD as the archive were added after the first seed with all DUO training images was scored. These additions are descriptive and carry no significance test.
 
-The public tests with a scarce class were defined after the test with RUOD as the archive had been scored. Their classes, three methods, and tests were written down before their runs: for each scarce class GRAFT against the default augmentation and against plain copy-paste, by Welch *t*-tests over five seeds with Holm correction over the six tests of each target data set. For RUOD as the target the expected gains were written down as well: at least 10 points over the default augmentation and 5 points over plain copy-paste for starfish, at least 5 points over the default augmentation for echinus, and no gain for holothurian. The further runs on the starfish of DUO and the tested changes are descriptive.
+The public tests with a scarce class were defined after the test with RUOD as the archive had been scored. Their classes, three methods, and tests were written down before their runs: for each scarce class GRAFT against the default augmentation and against plain copy-paste, by Welch *t*-tests over five seeds with Holm correction over the six tests of each target data set. For RUOD as the target the expected gains were written down as well: at least 10 points over the default augmentation and 5 points over plain copy-paste for starfish, at least 5 points over the default augmentation for echinus, and no gain for holothurian. The further runs on the starfish of DUO and the tested changes are descriptive. The generic photometric augmentation alone and after GRAFT was added to both targets after these runs. Before the added runs it was written down that on starfish the photometric augmentation alone would score at least 5 points below GRAFT and at least 10 points below the combination, with four Welch *t*-tests under one Holm correction.
 
 ## Data
 
@@ -440,7 +443,7 @@ python code/scarce_eval.py --root data_scarce --runs runs/scarce --out results/m
 python code/scarce_eval.py --root data_scarce --runs runs/scarce_ruod --target ruod --out results/my_scarce_ruod_boot0.csv
 ```
 
-Table VIII needs the default augmentation, copy-paste and GRAFT with five seeds for each scarce class and target. A run took about 30 minutes on the RTX 5070.
+Table VIII needs the default augmentation, the generic photometric augmentation, copy-paste, GRAFT, and GRAFT followed by the photometric augmentation with five seeds for each scarce class and target. A run took about 30 minutes on the RTX 5070.
 
 ### Cruise experiments
 
@@ -486,8 +489,8 @@ python code/train.py --root data --train cruise_trainval,oc_train --val oc_val \
 | Label budget | `--experiment budget` | 30 | VII |
 | Other detectors | `--experiment detectors` | 48 | VII |
 | Public data sets, RUOD as the archive | `--experiment public --root data_pub --bank bank_pub` | 27 | Section VI-C |
-| Public data sets, scarce class, DUO as the target | `--experiment scarce --root data_scarce --bank bank_scarce` | 102 | VIII |
-| Public data sets, scarce class, RUOD as the target | `--experiment scarce_ruod --root data_scarce --bank bank_scarce_ruod` | 45 | VIII |
+| Public data sets, scarce class, DUO as the target | `--experiment scarce --root data_scarce --bank bank_scarce` | 132 | VIII |
+| Public data sets, scarce class, RUOD as the target | `--experiment scarce_ruod --root data_scarce --bank bank_scarce_ruod` | 75 | VIII |
 
 Each run writes `runs/<experiment>/<name>_s<seed>/` with the weights of the last epoch, `pred_<list>.json` for each predicted list and `done.json`. A run with a `done.json` is skipped. The extensions with real marine snow and with equipment distractors read the folders `snow/` and `gear/` of the instance bank, and the temporal-neighbour extension reads the neighbour frames. These files are derived from the cruise video and are not in this repository.
 
