@@ -66,7 +66,7 @@ The mapping assumes that an animal spans a reflectance range similar to that of 
 
 ![Fig. 3](docs/img/fig03.jpg)
 
-*Fig. 3. GRAFT on one cruise training frame. (a) An archive frame with its annotated anemone and six cut-outs of the instance bank. (b) Probability **p*<sub>*k*</sub>* of each taxon by Eq. (1) and the number **n*<sub>*k*</sub>* of its boxes in the cruise training frames, with the rare taxa in bold. (c) The anemone of (a) at the size factors 0.5, 1, and 1.5, and the augmented frame with three pasted animals. The cross marks a rejected position. (d) The anemone of (a) in the frame of (c), pasted with its ring in cyan and after the relighting, and the intensity ranges of the animal and of the ring that Eq. (6) maps onto each other. (e) The augmented frame enters the mosaic augmentation and the training of YOLO26n. The tinted panel marks the relighting step.*
+*Fig. 3. GRAFT on one cruise training frame. (a) An archive frame with its annotated anemone and six cut-outs of the instance bank. (b) Probability *p<sub>k</sub>* of each taxon by Eq. (1) and the number *n<sub>k</sub>* of its boxes in the cruise training frames, with the rare taxa in bold. (c) The anemone of (a) at the size factors 0.5, 1, and 1.5, and the augmented frame with three pasted animals. The cross marks a rejected position. (d) The anemone of (a) in the frame of (c), pasted with its ring in cyan and after the relighting, and the intensity ranges of the animal and of the ring that Eq. (6) maps onto each other. (e) The augmented frame enters the mosaic augmentation and the training of YOLO26n. The tinted panel marks the relighting step.*
 
 ![Fig. 4](docs/img/fig04.jpg)
 
