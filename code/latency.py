@@ -1,4 +1,4 @@
-"""Time of each detector for one frame (column Time of Table VII, results/latency.json).
+"""Time of each detector for one frame (time per frame of Fig. 9, results/latency.json).
 
 Batch 1, 640 pixels, the first 200 frames of the cruise test list after 20 warm-up frames, weights of the seed-0 run with the default
 augmentation.  The times are those that Ultralytics measures around its own stages with the GPU synchronized: preprocessing,

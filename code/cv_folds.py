@@ -1,4 +1,4 @@
-"""Cross-validation scores as used in the paper (Tables II and III, results/cv_boot0.csv).
+"""Cross-validation scores as used in the paper (Tables S7 and S8, results/cv_boot0.csv).
 
 Each fold model is scored on its own held-out dives, and the paper averages the mAP50 of the four folds.  aggregate.py without
 --test instead merges the predictions of the four folds and scores them as one set.

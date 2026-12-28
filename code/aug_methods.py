@@ -7,14 +7,16 @@ graft     cross-source instance transplantation (the proposed method).  Animals 
             placement  'geom' (box bottom drawn from the cruise boxes, height from the row-conditional size model of the cruise
                        boxes plus a taxon offset; benthic taxa only on textured seafloor and, with avoid_gear, off the vehicle
                        equipment masks in <bank>/gear/masks.npz) or 'uniform' (anywhere, native size x U(scale))
-            relight    'local_range' (the relighting of GRAFT, Eq. (4) of the paper: each channel of the instance is normalized
+            relight    'local_range' (the relighting of GRAFT, Eq. (6) of the paper: each channel of the instance is normalized
                        with the 5th and 95th percentiles of its own pixels and scaled to the 5th and 95th percentiles of the
                        background ring at the paste location), 'affine_q' (per-channel affine map that moves the 5th and 95th
                        percentiles of the background ring around the instance in its source image onto those of the ring at the
                        paste location: under artificial light the local image is a_c J + b_c, so the map transfers the local lamp
                        gain and backscatter), 'affine_m' (same with mean and standard deviation), 'chroma' (transfer of the median
                        colour cast of the ring with a mild change of brightness), 'median_gain' (one gain from the luminance
-                       spread of the two rings and per-channel medians matched), 'poisson' (cv2.seamlessClone) or 'none'
+                       spread of the two rings and per-channel medians matched), 'frame_range' (as 'local_range' with the
+                       percentiles of the whole frame), 'reinhard' (mean and standard deviation of the whole frame in Lab,
+                       Reinhard et al., 2001), 'poisson' (cv2.seamlessClone) or 'none'
             strength   range of the relighting strength lambda, drawn per paste
             ring       width of the target ring of the 'local_range' relighting as a fraction of the shorter patch side
             degrade    match blur and sensor noise of the paste location, then re-encode the patch as JPEG
@@ -325,6 +327,24 @@ class Graft:
                     # the instance keeps its internal light and dark structure and takes the local range and colour cast
                     mapped = lo_t + (rgb[..., k] - lo_i) * (hi_t - lo_t) / max(4.0, hi_i - lo_i)
                     rgb[..., k] = lam * mapped + (1 - lam) * rgb[..., k]
+        if self.relight in ('frame_range', 'reinhard'):
+            # controls of the relighting of GRAFT: the target statistics come from the whole frame instead of the ring at the paste
+            # location, everything else as in 'local_range'
+            lam = rng.uniform(*self.strength)
+            inside = rgb[m > 0]
+            if self.relight == 'frame_range':               # same percentile map
+                mapped = np.empty_like(rgb)
+                for k in range(3):
+                    lo_i, hi_i = np.percentile(inside[:, k], [5, 95])
+                    lo_t, hi_t = np.percentile(img[..., k], [5, 95])
+                    mapped[..., k] = lo_t + (rgb[..., k] - lo_i) * (hi_t - lo_t) / max(4.0, hi_i - lo_i)
+            else:                                           # colour transfer of Reinhard et al. (2001): mean and deviation in Lab
+                lab_t = cv2.cvtColor(img, cv2.COLOR_BGR2LAB).reshape(-1, 3).astype(np.float32)
+                lab = cv2.cvtColor(np.clip(rgb, 0, 255).astype(np.uint8), cv2.COLOR_BGR2LAB).astype(np.float32)
+                li = lab[m > 0]
+                lab = (lab - li.mean(0)) * lab_t.std(0) / np.maximum(li.std(0), 2.0) + lab_t.mean(0)
+                mapped = cv2.cvtColor(np.clip(lab, 0, 255).astype(np.uint8), cv2.COLOR_LAB2BGR).astype(np.float32)
+            rgb = lam * mapped + (1 - lam) * rgb
         if self.relight == 'chroma':
             ring = _ring(m, max(2, int(0.15 * min(m.shape))))
             if ring.sum() < 20:

@@ -118,6 +118,30 @@
    "relight": "none"
   }
  },
+ "GRAFT_s_frame": {
+  "label": "GRAFT relit with the percentiles of the whole frame instead of the ring",
+  "aug": "graft",
+  "args": {
+   "sampling": "scarcity",
+   "placement": "uniform",
+   "degrade": false,
+   "max_tries": 30,
+   "p": 0.6,
+   "relight": "frame_range"
+  }
+ },
+ "GRAFT_s_reinhard": {
+  "label": "GRAFT relit by the colour transfer of Reinhard et al. (2001) to the whole frame in Lab",
+  "aug": "graft",
+  "args": {
+   "sampling": "scarcity",
+   "placement": "uniform",
+   "degrade": false,
+   "max_tries": 30,
+   "p": 0.6,
+   "relight": "reinhard"
+  }
+ },
  "GRAFT_s_noempty": {
   "label": "GRAFT without pasting into empty frames",
   "aug": "graft",

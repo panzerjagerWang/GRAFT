@@ -1,4 +1,4 @@
-"""Statistics of the planned test comparison (results/e2_stats.json).
+"""Statistics of the planned test comparison (the tests and intervals of results/test_stats.json).
 
     python code/test_stats.py --root data --runs runs/test --graft GRAFT_s --b0 B0_base --b3 B3_naive_paste \
         --existing B3_naive_paste,B10_context_collage,B11_rfs_paste --boot 1000 --out results/my_stats.json

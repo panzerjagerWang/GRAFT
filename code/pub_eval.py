@@ -1,4 +1,4 @@
-"""Scores of the runs on the public data sets (Table VIII of the paper).
+"""Scores of the runs on the public data sets (Table S16).
 
 For every finished run of the run folder and every test list: AP50 and AP (mean over IoU 0.5 to 0.95) of each class with the matching
 and the 101-point interpolation of evaluate.py, their means over the classes that have boxes in that list, and precision and recall

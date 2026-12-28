@@ -1,4 +1,4 @@
-"""Data folder and instance banks of the public settings with a scarce class (Table VIII of the paper): DUO or RUOD with one class
+"""Data folder and instance banks of the public settings with a scarce class (Fig. 10 of the paper): DUO or RUOD with one class
 reduced to about ten boxes as the target survey and the J-EDI archive of the cruise experiments as the archive, in the classes of
 the paper.
 

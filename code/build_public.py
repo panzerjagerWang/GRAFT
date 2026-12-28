@@ -1,4 +1,4 @@
-"""Public data sets in the layout of the data folder, for the experiment on DUO, RUOD and UDD (Table VIII of the paper).
+"""Public data sets in the layout of the data folder, for the experiment on DUO, RUOD and UDD (Table S16).
 
 DUO takes the role of the target survey (frame names D_*), RUOD that of the archive from other cameras (names S_*, so that the
 transplantation treats its images as archive frames), and UDD is only tested (names U_*).  The classes are the four of DUO:

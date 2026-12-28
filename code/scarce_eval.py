@@ -1,4 +1,4 @@
-"""Scores of the runs of the public settings with a scarce class (Table VIII of the paper): DUO or RUOD with one class reduced to
+"""Scores of the runs of the public settings with a scarce class (Fig. 10 of the paper): DUO or RUOD with one class reduced to
 about ten boxes and the J-EDI archive.
 
 For every finished run: AP50 of the scarce class, of the two other classes that the archive holds and their mean, on the test set

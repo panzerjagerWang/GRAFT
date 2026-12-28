@@ -1,4 +1,4 @@
-"""Further metrics of the test runs of YOLO26n from their predictions (columns mAP75, precision and recall of Table IV,
+"""Further metrics of the test runs of YOLO26n from their predictions (columns mAP75, precision and recall of Tables 2 and S13,
 results/test_extra_boot0.csv).
 
 For every finished run t_<method>_s<seed> of the given folders: the mAP at an intersection over union of 0.75 over the main taxa,

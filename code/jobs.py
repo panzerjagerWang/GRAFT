@@ -4,19 +4,19 @@
     bash jobs.sh
 
 Experiments (the run folders are <project>/<experiment>/<run name>_s<seed>):
-  cv          cross-validation over the training dives (Tables II and III and the CV column of Table IV): each method on the four
+  cv          cross-validation over the training dives (Tables S7, S8 and the CV column of Table S13): each method on the four
               folds, with seeds 0 to 2 or seed 0 as in the paper
-  test        the five methods of the planned test comparison, seeds 0 to 9 (Tables IV to VI)
-  test_more   the other seven augmentations, seeds 0 to 2 (middle block of Table IV)
-  components  GRAFT with one component changed, seeds 0 to 4, and GRAFT followed by the generic photometric augmentation,
-              seeds 0 to 2 (Table IV)
-  budget      default augmentation and GRAFT with 10, 25 and 50% of the cruise training frames, seeds 0 to 4 (Table VII)
-  detectors   seven other YOLO detectors and RT-DETR-l with both augmentations, seeds 0 to 2 (Table VII)
-  public      DUO, RUOD and UDD with three shares of the DUO training images, seeds 0 to 2 (Table VIII); --root and --bank are the
+  test        the five methods of the planned test comparison, seeds 0 to 9 (Tables 2, 3 and S9)
+  test_more   the other seven augmentations, seeds 0 to 2, and seeds 3 to 9 of the photometric augmentation (Table 2)
+  components  GRAFT with one component changed or with a relighting to the whole frame, seeds 0 to 4 (Table S13), and GRAFT
+              followed by the photometric augmentation, seeds 0 to 9 (Table 2)
+  budget      default augmentation and GRAFT with 10, 25 and 50% of the cruise training frames, seeds 0 to 4 (Fig. 9)
+  detectors   seven other YOLO detectors and RT-DETR-l with both augmentations, seeds 0 to 2 (Fig. 9)
+  public      DUO, RUOD and UDD with three shares of the DUO training images, seeds 0 to 2 (Table S16); --root and --bank are the
               folders written by build_public.py and pub_cap.py
   scarce      DUO with one class reduced to ten boxes and the J-EDI archive, eight methods, seeds 0 to 4, and the series with 30
-              and 100 starfish boxes, seeds 0 to 2 (Table VIII); --root and --bank are the folders written by build_scarce.py
-  scarce_ruod the same setting with RUOD as the target data set, five methods, seeds 0 to 4 (Table VIII); --bank is the second
+              and 100 starfish boxes, seeds 0 to 2 (Fig. 10); --root and --bank are the folders written by build_scarce.py
+  scarce_ruod the same setting with RUOD as the target data set, five methods, seeds 0 to 4 (Fig. 10); --bank is the second
               bank written by build_scarce.py (bank_scarce_ruod)
 
 The configurations of the methods are in methods.json.  A run whose folder holds done.json is skipped by the training scripts.
@@ -72,11 +72,11 @@ def lines(a):
             test(m, range(10), 'test')
     elif e == 'test_more':
         for m in ('B1_rfs', 'B2_mixup', 'B5_poisson_paste', 'B6_photo', 'B7_ocenv', 'B8_ampmix', 'B9_lumiaug'):
-            test(m, range(3), 'test_more')
+            test(m, range(10 if m == 'B6_photo' else 3), 'test_more')
     elif e == 'components':
-        for m in ('GRAFT_s_norelight', 'GRAFT_k', 'GRAFT_s_noempty'):
+        for m in ('GRAFT_s_norelight', 'GRAFT_s_frame', 'GRAFT_s_reinhard', 'GRAFT_k', 'GRAFT_s_noempty'):
             test(m, range(5), 'components')
-        test('GRAFT_s_photo', range(3), 'components')
+        test('GRAFT_s_photo', range(10), 'components')
     elif e == 'budget':
         for p in ('p10', 'p25', 'p50'):
             for m in ('B0_base', 'GRAFT_s'):

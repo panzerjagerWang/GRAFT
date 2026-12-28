@@ -1,4 +1,4 @@
-"""Grad-CAM heat maps of YOLO26n trained with the default augmentation and with GRAFT (Fig. 12, results/cam_energy.json).
+"""Grad-CAM heat maps of YOLO26n trained with the default augmentation and with GRAFT (Fig. S5).
 
     python code/gradcam.py energy --root data --runs runs/test --out results/my_cam_energy.json [--seeds 0-9]
     python code/gradcam.py frames --root data --runs runs/test --frames frames.json --out cam.npz

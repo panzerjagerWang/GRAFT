@@ -1,4 +1,4 @@
-"""Check of the assumption behind the relighting of GRAFT on the instance bank (Fig. 5, results/range_check.json).  No model is
+"""Check of the assumption behind the relighting of GRAFT on the instance bank (Fig. 4, results/range_check.json).  No model is
 involved.
 
 Assumption: an animal spans an intensity range similar to that of the seafloor around it in a frame of

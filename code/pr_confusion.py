@@ -1,4 +1,4 @@
-"""Precision-recall curves and confusion matrices of the test comparison (Figs. 10 and 11, results/pr_confusion.json).
+"""Precision-recall curves and confusion matrices of the test comparison (Fig. 6(b), Figs. S2 and S3, results/pr_confusion.json).
 
 From the test predictions of the five methods and ten seeds on the pooled cruise test frames (test_cruise):
 - precision-recall curve of every main taxon at IoU 0.5 as the monotone envelope sampled at 101 recall points (as
@@ -9,7 +9,7 @@ From the test predictions of the five methods and ten seeds on the pooled cruise
   detected taxon), an unmatched box in (annotated taxon, background), an unmatched detection in (background, detected
   taxon) unless it lies for at least half of its area inside an animal of unknown taxon; counts are summed over seeds.
 
-    python code/pr_confusion.py --root data --runs runs/test --stats results/e2_stats.json --out results/my_pr_confusion.json
+    python code/pr_confusion.py --root data --runs runs/test --stats results/my_stats.json --out results/my_pr_confusion.json
 """
 import argparse
 import json
