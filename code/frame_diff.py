@@ -49,7 +49,7 @@ for t in ['T1', 'T2', 'T3', 'T4', 'T5']:
     per_seed = []
     for seed in range(10):
         pd = json.load(open(os.path.join(RUNS, f't_B0_base_s{seed}', 'pred_test_cruise.json')))
-        pg = json.load(open(os.path.join(RUNS, f't_GRAFT_s_s{seed}', 'pred_test_cruise.json')))
+        pg = json.load(open(os.path.join(RUNS, f't_GRAFT_s_photo_s{seed}', 'pred_test_cruise.json')))
         more = fewer = same = 0
         tpd = tpg = fpd = fpg = 0
         for s in keep:

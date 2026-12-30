@@ -4,10 +4,11 @@
 
 Table 2     test results of YOLO26n                                             test_boot0.csv, e6_boot0.csv, e7_boot0.csv,
                                                                                 test_extra_boot0.csv
+Fig. 5(c)   change of the score when one part of GRAFT is removed               test_boot0.csv, e7_boot0.csv, e9_boot0.csv
 Table 3     animals in situ, imaging-condition subsets, archive test images     test_extra_boot0.csv, test_boot0.csv
 Fig. 8      review effort                                                       review_effort.csv
-Fig. 9      annotation effort and other detectors                               e4_boot0.csv, e5_boot0.csv, test_boot0.csv,
-                                                                                latency.json, detector_size.json
+Fig. 9      annotation effort and other detectors                               e4_boot0.csv, e5_boot0.csv, e9_boot0.csv, test_boot0.csv,
+                                                                                e7_boot0.csv, latency.json, detector_size.json
 Fig. 10     public data sets with a scarce class, J-EDI as the archive          scarce_boot0.csv, scarce_ruod_boot0.csv
 Tables S6 to S9, S13, S14, S16, S18 and S22 of the supplement                   the same files, cv_boot0.csv, e8_boot0.csv,
                                                                                 test_boot0_before_label_check.csv, pub_boot0.csv
@@ -23,13 +24,16 @@ import re
 from statistics import mean, stdev
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+NP = 'GRAFT, no photometric step'
 LABEL = {'B0_base': 'Default', 'B1_rfs': 'RFS', 'B2_mixup': 'MixUp', 'B3_naive_paste': 'Copy-paste', 'B5_poisson_paste': 'Poisson pasting',
          'B6_photo': 'Photometric', 'B7_ocenv': 'Habitat presets', 'B8_ampmix': 'AmpMix', 'B9_lumiaug': 'LumiAug',
-         'B10_context_collage': 'Collage', 'B11_rfs_paste': 'RFS + paste', 'GRAFT_s': 'GRAFT',
+         'B10_context_collage': 'Collage', 'B11_rfs_paste': 'RFS + paste', 'GRAFT_s_photo': 'GRAFT', 'GRAFT_s': NP,
+         'GRAFT_s_photo_norelight': '  no relighting', 'GRAFT_s_photo_k': '  uniform taxon sampling',
+         'GRAFT_s_photo_noempty': '  no pasting into empty frames', 'B3_naive_paste_photo': 'Copy-paste + photometric',
          'GRAFT_k': '  uniform taxon sampling', 'GRAFT_s_norelight': '  no relighting',
          'GRAFT_s_noempty': '  no pasting into empty frames', 'GRAFT': '  row-conditional placement',
          'GRAFT_s_snow': '  real marine snow', 'GRAFT_s_temporal': '  temporal neighbours', 'GRAFT_s_gear': '  equipment distractors',
-         'GRAFT_s_photo': 'GRAFT + photometric', 'GRAFT_s_frame': '  percentiles of the whole frame', 'GRAFT_s_reinhard': '  colour transfer in Lab', 'GRAFT_s_dense': '  denser pasting', 'GRAFT_s_full': '  full-strength relighting',
+         'GRAFT_s_frame': '  percentiles of the whole frame', 'GRAFT_s_reinhard': '  colour transfer in Lab', 'GRAFT_s_dense': '  denser pasting', 'GRAFT_s_full': '  full-strength relighting',
          'GRAFT_s_wide': '  wider size range', 'GRAFT_s_rot': '  in-plane rotation', 'GRAFT_s_a025': '  alpha = 0.25',
          'GRAFT_s_a100': '  alpha = 1.0', 'GRAFT_s_r10': '  ring width 10%', 'GRAFT_s_r25': '  ring width 25%'}
 TAXA = ['fish', 'seastar', 'brittlestar', 'crinoid', 'coral', 'seapen', 'sponge', 'urchin', 'cucumber', 'anemone', 'crustacean', 'worm']
@@ -79,15 +83,17 @@ def tables(R):
     test.update(read(R, 'e6_boot0.csv'))
     test.update(read(R, 'e7_boot0.csv'))
     test.update(read(R, 'e8_boot0.csv'))
-    ten = ['B0_base', 'B3_naive_paste', 'B10_context_collage', 'B11_rfs_paste', 'GRAFT_s']
-    plus = [k for k in ('B6_photo', 'GRAFT_s_photo') if len(test[k]) >= 10]
+    test.update(read(R, 'e9_boot0.csv'))
+    ten = ['B0_base', 'B6_photo', 'B11_rfs_paste', 'B10_context_collage', 'B3_naive_paste', 'GRAFT_s', 'GRAFT_s_photo']
     g_mean, g_sd, g_folds = cv_stats(cv, 'GRAFT_s')
+
+    CVL = {'GRAFT_s': 'Transplantation of GRAFT', 'GRAFT_s_photo': '  photometric step added (GRAFT)'}
 
     def cv_rows(keys, f234=False):
         rows = []
         for k in keys:
             m, sd, folds = cv_stats(cv, k)
-            r = [LABEL[k], pm((m, sd))]
+            r = [CVL.get(k, LABEL[k]), pm((m, sd))]
             if k == 'GRAFT_s':
                 r += ['', '']
             else:
@@ -102,11 +108,11 @@ def tables(R):
     def table_s(title, head, rows):
         later.append((title, head, rows))
 
-    table_s('Table S7, extract. Cross-validation of the components and extensions of GRAFT (mAP50 on the held-out dives)',
+    table_s('Table S7, extract. Cross-validation of the components and extensions of the transplantation (mAP50 on the held-out dives)',
           ['Configuration', 'mAP50', 'Change', 'Folds higher'],
           cv_rows(['GRAFT_s', 'GRAFT_k', 'GRAFT_s_norelight', 'GRAFT_s_noempty', 'GRAFT', 'GRAFT_s_snow', 'GRAFT_s_temporal',
                    'GRAFT_s_gear', 'GRAFT_s_photo', 'GRAFT_s_dense', 'GRAFT_s_full', 'GRAFT_s_wide', 'GRAFT_s_rot', 'B3_naive_paste']))
-    table_s('Table S8. Cross-validation of GRAFT with one parameter changed',
+    table_s('Table S8. Cross-validation of GRAFT without the photometric step and with one parameter changed',
           ['Setting', 'mAP50', 'Change', 'Folds higher', 'Folds 2 to 4'],
           cv_rows(['GRAFT_s', 'GRAFT_s_a025', 'GRAFT_s_a100', 'GRAFT_s_r10', 'GRAFT_s_r25'], f234=True))
 
@@ -119,28 +125,36 @@ def tables(R):
               f'{ms(t, "test_fp_per_empty", seeds, 1.0)[0]:.2f}']
         return r
 
-    three = ['B0_base', 'B1_rfs', 'B2_mixup', 'B6_photo', 'B7_ocenv', 'B8_ampmix', 'B9_lumiaug', 'B5_poisson_paste', 'GRAFT_s', 'GRAFT_s_photo']
-    parts = ['GRAFT_s', 'GRAFT_s_norelight'] + [k for k in ('GRAFT_s_frame', 'GRAFT_s_reinhard') if len(test.get(k, {})) >= 5] + ['GRAFT_k', 'GRAFT_s_noempty']
+    three = ['B0_base', 'B1_rfs', 'B2_mixup', 'B7_ocenv', 'B8_ampmix', 'B9_lumiaug', 'B5_poisson_paste', 'GRAFT_s_photo']
+    three_full = three[:3] + ['B6_photo'] + three[3:-1] + ['GRAFT_s', 'GRAFT_s_photo']
+    parts = ['B3_naive_paste_photo', 'GRAFT_s_photo', 'GRAFT_s_photo_norelight', 'GRAFT_s_photo_k', 'GRAFT_s_photo_noempty',
+             'GRAFT_s', 'GRAFT_s_norelight', 'GRAFT_s_frame', 'GRAFT_s_reinhard', 'GRAFT_k', 'GRAFT_s_noempty']
     table('Table 2. Test results of YOLO26n (upper block: 10 seeds, lower block: seeds 0 to 2)',
           ['Method', 'Seeds', 'T1', 'T2', 'T3', 'T4', 'T5', 'mAP50', 'mAP50-95', 'Precision', 'Recall', 'Rare AP50', 'FP'],
-          [test_row(k, set(range(10)), False) for k in ten + plus] + [test_row(k, {0, 1, 2}, False) for k in three if k not in plus])
+          [test_row(k, set(range(10)), False) for k in ten] + [test_row(k, {0, 1, 2}, False) for k in three])
     table_s('Table S13. All scores of the test comparison (10 seeds, seeds 0 to 2, seeds 0 to 4)',
             ['Method', 'Seeds', 'CV', 'T1', 'T2', 'T3', 'T4', 'T5', 'mAP50', 'mAP50-95', 'mAP75', 'Precision', 'Recall', 'Rare AP50', 'FP'],
-            [test_row(k, set(range(10)), True) for k in ten + plus] + [test_row(k, {0, 1, 2}, True) for k in three]
+            [test_row(k, set(range(10)), True) for k in ten] + [test_row(k, {0, 1, 2}, True) for k in three_full]
             + [test_row(k, set(range(5)), True) for k in parts])
-    five = ['B0_base', 'B11_rfs_paste', 'B10_context_collage', 'B3_naive_paste', 'GRAFT_s']
+    full = [100 * test['GRAFT_s_photo'][s]['test_mAP50'] for s in sorted(test['GRAFT_s_photo'])]
+    rows = []
+    for name, k in (('Photometric step', 'GRAFT_s'), ('Relighting', 'GRAFT_s_photo_norelight'), ('Scarcity sampling', 'GRAFT_s_photo_k'), ('Pasting into empty frames', 'GRAFT_s_photo_noempty')):
+        v = [100 * test[k][s]['test_mAP50'] for s in sorted(test[k])]
+        rows.append([name, len(v), pm((mean(v), stdev(v))), f'{mean(v) - mean(full):+.1f}'])
+    table('Fig. 5(c). mAP50 on all test frames when one part of GRAFT is removed, and the change against the ten seeds of GRAFT',
+          ['Part removed', 'Seeds', 'mAP50', 'Change'], rows)
     table_s('Table S9. AP50 of each taxon on all test frames over 10 seeds', ['Method'] + TAXA,
-          [[LABEL[k]] + [f'{ms(test[k], "test_AP50_" + t)[0]:.1f}' for t in TAXA] for k in five])
+          [[LABEL[k]] + [f'{ms(test[k], "test_AP50_" + t)[0]:.1f}' for t in TAXA] for k in ten])
     table('Table 3. mAP50 on the animals in situ, on the darkest, the lowest-contrast and the most blurred quarter of the test frames, and on the archive test images',
           ['Method', 'In situ', 'Dark', 'Low contrast', 'Blur', 'Archive'],
           [[LABEL[k]] + [f'{ms(extra[k], c + "_mAP50")[0]:.1f}' for c in ('insitu', 'dark', 'lowcontrast', 'blur')]
-           + [f'{ms(test[k], "oc_mAP50")[0]:.1f}'] for k in five])
+           + [f'{ms(test[k], "oc_mAP50")[0]:.1f}'] for k in ten])
 
     before = read(R, 'test_boot0_before_label_check.csv')
     table_s('Table S6. Test results over ten seeds on the original and on the checked labels',
             ['Method', 'mAP50, original', 'mAP50, checked', 'Rare AP50, original', 'Rare AP50, checked'],
             [[LABEL[k], pm(ms(before[k], 'test_mAP50')), pm(ms(test[k], 'test_mAP50')), f'{ms(before[k], "test_rare_AP50")[0]:.1f}',
-              f'{ms(test[k], "test_rare_AP50")[0]:.1f}'] for k in ten])
+              f'{ms(test[k], "test_rare_AP50")[0]:.1f}'] for k in ten if len(before.get(k, {})) == 10])
 
     eff = {}
     for r in csv.DictReader(open(os.path.join(R, 'review_effort.csv'))):
@@ -161,26 +175,23 @@ def tables(R):
            + [f'{ms(eff[k][1.0], c)[0]:.1f}' for c in ('T1', 'T2', 'T3', 'T4', 'T5')] + [f'{boxes(k, ref):.2f}', f'{boxes(k, 0.5):.2f}'] for k in order])
 
     e4, e5 = read(R, 'e4_boot0.csv'), read(R, 'e5_boot0.csv')
-    rows = []
+    e4.update(test)
+    e5.update(test)
+    three = ['B0_base', 'GRAFT_s', 'GRAFT_s_photo']
+    head = [f'{q}, {LABEL[k]}' for q in ('mAP50', 'Rare AP50') for k in three]
+    rows, s = [], set(range(5))
     for name, suf in (('10% (177)', '_p10'), ('25% (446)', '_p25'), ('50% (892)', '_p50'), ('100% (1785)', '')):
-        b, g = (e4['B0_base' + suf], e4['GRAFT_s' + suf]) if suf else (test['B0_base'], test['GRAFT_s'])
-        s = set(range(5))
-        rows.append([name, pm(ms(b, 'test_mAP50', s)), pm(ms(g, 'test_mAP50', s)), pm(ms(b, 'test_rare_AP50', s)),
-                     pm(ms(g, 'test_rare_AP50', s))])
-    table('Fig. 9(a). Annotation effort: test results of YOLO26n over five seeds',
-          ['Cruise training frames', 'mAP50, Default', 'mAP50, GRAFT', 'Rare AP50, Default', 'Rare AP50, GRAFT'], rows)
+        rows.append([name] + [pm(ms(e4[k + suf], c, s)) for c in ('test_mAP50', 'test_rare_AP50') for k in three])
+    table('Fig. 9(a). Annotation effort: test results of YOLO26n over five seeds', ['Cruise training frames'] + head, rows)
     lat = json.load(open(os.path.join(R, 'latency.json')))['detectors']
     size = json.load(open(os.path.join(R, 'detector_size.json')))
-    rows = []
+    rows, s = [], {0, 1, 2}
     for name, d in DETECTORS:
-        b, g = (test['B0_base'], test['GRAFT_s']) if d == 'yolo26n' else (e5['B0_base_' + d], e5['GRAFT_s_' + d])
-        s = {0, 1, 2}
-        rows.append([name, f'{size[d]["params_M"]:.1f}', f'{size[d]["gflops"]:.1f}', f'{lat[d]["total_ms"]:.1f}',
-                     pm(ms(b, 'test_mAP50', s)), pm(ms(g, 'test_mAP50', s)), f'{ms(b, "test_rare_AP50", s)[0]:.1f}',
-                     f'{ms(g, "test_rare_AP50", s)[0]:.1f}', f'{ms(g, "test_mAP50", s)[0] - ms(b, "test_mAP50", s)[0]:+.1f}'])
+        v = [e5[k + ('' if d == 'yolo26n' else '_' + d)] for k in three]
+        rows.append([name, f'{size[d]["params_M"]:.1f}', f'{size[d]["gflops"]:.1f}', f'{lat[d]["total_ms"]:.1f}'] + [pm(ms(x, 'test_mAP50', s)) for x in v]
+                    + [f'{ms(x, "test_rare_AP50", s)[0]:.1f}' for x in v] + [f'{ms(v[2], "test_mAP50", s)[0] - ms(v[0], "test_mAP50", s)[0]:+.1f}'])
     table('Fig. 9(b). Other detectors: test results over seeds 0 to 2',
-          ['Detector', 'Params (M)', 'FLOPs (G)', 'Time (ms)', 'mAP50, Default', 'mAP50, GRAFT', 'Rare AP50, Default',
-           'Rare AP50, GRAFT', 'Gain'], rows)
+          ['Detector', 'Params (M)', 'FLOPs (G)', 'Time (ms)'] + head + ['Gain of GRAFT'], rows)
 
     pub = {}
     for r in csv.DictReader(open(os.path.join(R, 'pub_boot0.csv'))):
@@ -206,10 +217,7 @@ def tables(R):
         for r in csv.DictReader(open(os.path.join(R, f))):
             SC[target].setdefault((r['method'], r['scarce_class'], int(r['boxes'])), {})[int(r['seed'])] = {'AP50_scarce': float(r['AP50_scarce'])}
     sc_duo = SC.get('DUO', {})
-    # the generic photometric augmentation alone and after GRAFT are rows of the table when both have five seeds everywhere
-    photo = len(SC) == 2 and all(len(sc.get((k, c, 10), {})) == 5 for sc in SC.values() for k in ('B6_photo', 'GRAFT_s_photo') for c in classes)
-    viii = [('Default', 'B0_base')] + ([('Photometric', 'B6_photo')] if photo else []) + [('Copy-paste', 'B3_naive_paste'), ('GRAFT', 'GRAFT_s')] + \
-        ([('GRAFT + photometric', 'GRAFT_s_photo')] if photo else [])
+    viii = [('Default', 'B0_base'), ('Photometric', 'B6_photo'), ('Copy-paste', 'B3_naive_paste'), (NP, 'GRAFT_s'), ('GRAFT', 'GRAFT_s_photo')]
     rows = []
     for target, sc in SC.items():
         for n, (name, k) in enumerate(viii):
@@ -218,12 +226,11 @@ def tables(R):
     if rows:
         table('Fig. 10(b, c). AP50 of the scarce class of each column on the test set of the target data set, with J-EDI as the archive (YOLO26n, five seeds)',
               ['Target', 'Method', 'Starfish', 'Echinus', 'Holothurian'], rows)
-    more = [('Default, 30 starfish boxes', 'B0_base', 30), ('GRAFT, 30 starfish boxes', 'GRAFT_s', 30), ('Default, 100 starfish boxes', 'B0_base', 100),
-            ('GRAFT, 100 starfish boxes', 'GRAFT_s', 100), ('GRAFT with 20 archive cut-outs of sea stars', 'GRAFT_s_a20', 10),
-            ('GRAFT with 50 archive cut-outs of sea stars', 'GRAFT_s_a50', 10), ('RFS + paste', 'B11_rfs_paste', 10), ('Collage', 'B10_context_collage', 10),
-            ('GRAFT without relighting', 'GRAFT_s_norelight', 10)] + ([] if photo else [('GRAFT + photometric', 'GRAFT_s_photo', 10)]) + [
-            ('YOLO11n, Default', 'B0_base_yolo11n', 10), ('YOLO11n, GRAFT', 'GRAFT_s_yolo11n', 10), ('YOLOv8n, Default', 'B0_base_yolov8n', 10),
-            ('YOLOv8n, GRAFT', 'GRAFT_s_yolov8n', 10)]
+    more = [('Default, 30 starfish boxes', 'B0_base', 30), (NP + ', 30 starfish boxes', 'GRAFT_s', 30), ('Default, 100 starfish boxes', 'B0_base', 100),
+            (NP + ', 100 starfish boxes', 'GRAFT_s', 100), (NP + ', 20 archive cut-outs of sea stars', 'GRAFT_s_a20', 10),
+            (NP + ', 50 archive cut-outs of sea stars', 'GRAFT_s_a50', 10), ('RFS + paste', 'B11_rfs_paste', 10), ('Collage', 'B10_context_collage', 10),
+            (NP + ', no relighting', 'GRAFT_s_norelight', 10), ('YOLO11n, Default', 'B0_base_yolo11n', 10), ('YOLO11n, ' + NP, 'GRAFT_s_yolo11n', 10),
+            ('YOLOv8n, Default', 'B0_base_yolov8n', 10), ('YOLOv8n, ' + NP, 'GRAFT_s_yolov8n', 10)]
     rows = [[name, str(len(sc_duo[(k, 'starfish', n)])), pm(ms(sc_duo[(k, 'starfish', n)], 'AP50_scarce'))] for name, k, n in more if (k, 'starfish', n) in sc_duo]
     if rows:
         table_s('Fig. 10(d), Tables S18 and S22. Further runs on the starfish of DUO with J-EDI as the archive (AP50, ten starfish boxes unless stated)',

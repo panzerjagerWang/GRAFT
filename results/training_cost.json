@@ -1,10 +1,10 @@
 {
  "note": "epoch_s: epoch time of YOLO26n on the RTX 5070 in seconds, mean of epochs 2 to 4 with the validation on oc_val, two runs per augmentation; aug_ms: processor time that each augmentation adds to one training frame at its training probability, one process, 400 cruise training frames",
  "epoch_s": {
-  "B0_base_r1": 14.684,
-  "B0_base_r2": 14.677,
-  "GRAFT_s_r1": 14.834,
-  "GRAFT_s_r2": 14.798
+  "B0_base_r1": 14.762,
+  "B0_base_r2": 14.741,
+  "GRAFT_s_photo_r1": 16.537,
+  "GRAFT_s_photo_r2": 16.615
  },
  "aug_ms": {
   "B3_naive_paste": {
@@ -45,6 +45,11 @@
   "GRAFT_s": {
    "mean_ms": 3.08,
    "p95_ms": 13.83,
+   "frames": 400
+  },
+  "GRAFT_s_photo": {
+   "mean_ms": 6.68,
+   "p95_ms": 18.24,
    "frames": 400
   }
  }

@@ -1,6 +1,6 @@
 """Statistics of the planned test comparison (the tests and intervals of results/test_stats.json).
 
-    python code/test_stats.py --root data --runs runs/test --graft GRAFT_s --b0 B0_base --b3 B3_naive_paste \
+    python code/test_stats.py --root data --runs runs/test --graft GRAFT_s_photo --b0 B0_base --b3 B3_naive_paste \
         --existing B3_naive_paste,B10_context_collage,B11_rfs_paste --boot 1000 --out results/my_stats.json
 
 For every test run t_<method>_s<seed> the predictions on test_cruise are scored on the pooled test frames, on each of T1 to T5 and
@@ -75,7 +75,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--root', required=True)
     ap.add_argument('--runs', required=True)
-    ap.add_argument('--graft', default='GRAFT_s')
+    ap.add_argument('--graft', default='GRAFT_s_photo')
     ap.add_argument('--b0', default='B0_base')
     ap.add_argument('--b3', default='B3_naive_paste')
     ap.add_argument('--existing', required=True)

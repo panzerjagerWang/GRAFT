@@ -20,7 +20,7 @@ sys.path.insert(0, HERE)
 import augment  # noqa: E402
 from aug_samples import ListDataset  # noqa: E402
 
-METHODS = ['B3_naive_paste', 'B5_poisson_paste', 'B6_photo', 'B7_ocenv', 'B8_ampmix', 'B9_lumiaug', 'B10_context_collage', 'GRAFT_s']
+METHODS = ['B3_naive_paste', 'B5_poisson_paste', 'B6_photo', 'B7_ocenv', 'B8_ampmix', 'B9_lumiaug', 'B10_context_collage', 'GRAFT_s', 'GRAFT_s_photo']
 
 
 def main():

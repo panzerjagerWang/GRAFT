@@ -79,16 +79,16 @@ def report(rows, target='duo'):
     keys, ps = [], []
     for c in DUO.values():
         for o in ('B0_base', 'B3_naive_paste'):
-            g, b = out.get((c, 'GRAFT_s'), []), out.get((c, o), [])
+            g, b = out.get((c, 'GRAFT_s_photo'), []), out.get((c, o), [])
             if len(g) > 1 and len(b) > 1:
                 keys.append((c, o, np.mean(g) - np.mean(b)))
                 ps.append(stats.ttest_ind(g, b, equal_var=False)[1])
     for (c, o, d), p, q in zip(keys, ps, holm(np.array(ps)) if ps else []):
-        print(f'  {c:12s} GRAFT_s - {o:16s} {d:+6.2f}  p {p:.4f}  Holm {q:.4f}')
+        print(f'  {c:12s} GRAFT - {o:16s} {d:+6.2f}  p {p:.4f}  Holm {q:.4f}')
     for n in (30, 100):
         v = {m: val('starfish', n, m) for m in ('B0_base', 'GRAFT_s')}
         if all(v.values()):
-            print(f"  {n} starfish boxes: default {np.mean(v['B0_base']):.1f} (n={len(v['B0_base'])}), GRAFT {np.mean(v['GRAFT_s']):.1f} (n={len(v['GRAFT_s'])})")
+            print(f"  {n} starfish boxes: default {np.mean(v['B0_base']):.1f} (n={len(v['B0_base'])}), GRAFT without the photometric step {np.mean(v['GRAFT_s']):.1f} (n={len(v['GRAFT_s'])})")
     return out
 
 

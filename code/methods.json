@@ -16,7 +16,7 @@
   }
  },
  "B6_photo": {
-  "label": "Generic photometric augmentation",
+  "label": "Photometric step alone",
   "aug": "photo",
   "args": {}
  },
@@ -83,7 +83,7 @@
   "rfs": 0.1
  },
  "GRAFT_s": {
-  "label": "GRAFT",
+  "label": "GRAFT without the photometric step",
   "aug": "graft",
   "args": {
    "sampling": "scarcity",
@@ -94,8 +94,68 @@
    "relight": "local_range"
   }
  },
- "GRAFT_k": {
+ "GRAFT_s_photo": {
+  "label": "GRAFT: transplantation followed by the photometric step",
+  "aug": "graft+photo",
+  "args": {
+   "sampling": "scarcity",
+   "placement": "uniform",
+   "degrade": false,
+   "max_tries": 30,
+   "p": 0.6,
+   "relight": "local_range"
+  }
+ },
+ "GRAFT_s_photo_norelight": {
+  "label": "GRAFT without relighting",
+  "aug": "graft+photo",
+  "args": {
+   "sampling": "scarcity",
+   "placement": "uniform",
+   "degrade": false,
+   "max_tries": 30,
+   "p": 0.6,
+   "relight": "none"
+  }
+ },
+ "GRAFT_s_photo_k": {
   "label": "GRAFT with uniform taxon sampling",
+  "aug": "graft+photo",
+  "args": {
+   "sampling": "instance",
+   "placement": "uniform",
+   "degrade": false,
+   "max_tries": 30,
+   "p": 0.6,
+   "relight": "local_range"
+  }
+ },
+ "GRAFT_s_photo_noempty": {
+  "label": "GRAFT without pasting into empty frames",
+  "aug": "graft+photo",
+  "args": {
+   "sampling": "scarcity",
+   "placement": "uniform",
+   "degrade": false,
+   "max_tries": 30,
+   "p": 0.6,
+   "relight": "local_range",
+   "empty_targets": false
+  }
+ },
+ "B3_naive_paste_photo": {
+  "label": "Plain copy-paste followed by the photometric step",
+  "aug": "graft+photo",
+  "args": {
+   "sampling": "instance",
+   "placement": "uniform",
+   "relight": "none",
+   "degrade": false,
+   "avoid_gear": false
+  }
+ },
+ "GRAFT_k": {
+  "label": "GRAFT without the photometric step, with uniform taxon sampling",
   "aug": "graft",
   "args": {
    "sampling": "instance",
@@ -107,7 +167,7 @@
   }
  },
  "GRAFT_s_norelight": {
-  "label": "GRAFT without relighting",
+  "label": "GRAFT without the photometric step, without relighting",
   "aug": "graft",
   "args": {
    "sampling": "scarcity",
@@ -119,7 +179,7 @@
   }
  },
  "GRAFT_s_frame": {
-  "label": "GRAFT relit with the percentiles of the whole frame instead of the ring",
+  "label": "GRAFT without the photometric step, relit with the percentiles of the whole frame instead of the ring",
   "aug": "graft",
   "args": {
    "sampling": "scarcity",
@@ -131,7 +191,7 @@
   }
  },
  "GRAFT_s_reinhard": {
-  "label": "GRAFT relit by the colour transfer of Reinhard et al. (2001) to the whole frame in Lab",
+  "label": "GRAFT without the photometric step, relit by the colour transfer of Reinhard et al. (2001) to the whole frame in Lab",
   "aug": "graft",
   "args": {
    "sampling": "scarcity",
@@ -143,7 +203,7 @@
   }
  },
  "GRAFT_s_noempty": {
-  "label": "GRAFT without pasting into empty frames",
+  "label": "GRAFT without the photometric step, without pasting into empty frames",
   "aug": "graft",
   "args": {
    "sampling": "scarcity",
@@ -156,7 +216,7 @@
   }
  },
  "GRAFT": {
-  "label": "GRAFT with row-conditional placement",
+  "label": "GRAFT without the photometric step, with row-conditional placement",
   "aug": "graft",
   "args": {
    "sampling": "scarcity",
@@ -168,7 +228,7 @@
   }
  },
  "GRAFT_s_snow": {
-  "label": "GRAFT with real marine snow",
+  "label": "GRAFT without the photometric step, with real marine snow",
   "aug": "graft+snow",
   "args": {
    "sampling": "scarcity",
@@ -180,7 +240,7 @@
   }
  },
  "GRAFT_s_temporal": {
-  "label": "GRAFT with temporal neighbours",
+  "label": "GRAFT without the photometric step, with temporal neighbours",
   "aug": "graft",
   "args": {
    "sampling": "scarcity",
@@ -193,7 +253,7 @@
   "temporal": true
  },
  "GRAFT_s_gear": {
-  "label": "GRAFT with equipment distractors",
+  "label": "GRAFT without the photometric step, with equipment distractors",
   "aug": "graft+gear",
   "args": {
    "sampling": "scarcity",
@@ -204,20 +264,8 @@
    "relight": "local_range"
   }
  },
- "GRAFT_s_photo": {
-  "label": "GRAFT followed by the generic photometric augmentation",
-  "aug": "graft+photo",
-  "args": {
-   "sampling": "scarcity",
-   "placement": "uniform",
-   "degrade": false,
-   "max_tries": 30,
-   "p": 0.6,
-   "relight": "local_range"
-  }
- },
  "GRAFT_s_dense": {
-  "label": "GRAFT with denser pasting",
+  "label": "GRAFT without the photometric step, with denser pasting",
   "aug": "graft",
   "args": {
    "sampling": "scarcity",
@@ -230,7 +278,7 @@
   }
  },
  "GRAFT_s_full": {
-  "label": "GRAFT with full-strength relighting",
+  "label": "GRAFT without the photometric step, with full-strength relighting",
   "aug": "graft",
   "args": {
    "sampling": "scarcity",
@@ -246,7 +294,7 @@
   }
  },
  "GRAFT_s_wide": {
-  "label": "GRAFT with a wider size range",
+  "label": "GRAFT without the photometric step, with a wider size range",
   "aug": "graft",
   "args": {
    "sampling": "scarcity",
@@ -262,7 +310,7 @@
   }
  },
  "GRAFT_s_rot": {
-  "label": "GRAFT with in-plane rotation",
+  "label": "GRAFT without the photometric step, with in-plane rotation",
   "aug": "graft",
   "args": {
    "sampling": "scarcity",
@@ -275,7 +323,7 @@
   }
  },
  "GRAFT_s_a025": {
-  "label": "GRAFT with a sampling exponent of 0.25",
+  "label": "GRAFT without the photometric step, with a sampling exponent of 0.25",
   "aug": "graft",
   "args": {
    "sampling": "scarcity",
@@ -288,7 +336,7 @@
   }
  },
  "GRAFT_s_a100": {
-  "label": "GRAFT with a sampling exponent of 1.0",
+  "label": "GRAFT without the photometric step, with a sampling exponent of 1.0",
   "aug": "graft",
   "args": {
    "sampling": "scarcity",
@@ -301,7 +349,7 @@
   }
  },
  "GRAFT_s_r10": {
-  "label": "GRAFT with a ring width of 10%",
+  "label": "GRAFT without the photometric step, with a ring width of 10%",
   "aug": "graft",
   "args": {
    "sampling": "scarcity",
@@ -314,7 +362,7 @@
   }
  },
  "GRAFT_s_r25": {
-  "label": "GRAFT with a ring width of 25%",
+  "label": "GRAFT without the photometric step, with a ring width of 25%",
   "aug": "graft",
   "args": {
    "sampling": "scarcity",

@@ -28,7 +28,7 @@ from train import letterbox_val  # noqa: E402
 from ultralytics import YOLO  # noqa: E402
 from ultralytics.utils.nms import non_max_suppression  # noqa: E402
 
-METHODS = {'default': 't_B0_base_s{}', 'graft': 't_GRAFT_s_s{}'}
+METHODS = {'default': 't_B0_base_s{}', 'graft': 't_GRAFT_s_photo_s{}'}
 THR = 0.25
 
 
@@ -109,7 +109,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('mode', choices=['frames', 'energy', 'check'])
     ap.add_argument('--root', required=True)
-    ap.add_argument('--runs', required=True, help='folder with the runs t_B0_base_s<seed> and t_GRAFT_s_s<seed>')
+    ap.add_argument('--runs', required=True, help='folder with the runs t_B0_base_s<seed> and t_GRAFT_s_photo_s<seed>')
     ap.add_argument('--frames')
     ap.add_argument('--out')
     ap.add_argument('--seeds', default='0-9')

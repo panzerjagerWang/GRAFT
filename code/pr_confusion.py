@@ -1,6 +1,6 @@
 """Precision-recall curves and confusion matrices of the test comparison (Fig. 6(b), Figs. S2 and S3, results/pr_confusion.json).
 
-From the test predictions of the five methods and ten seeds on the pooled cruise test frames (test_cruise):
+From the test predictions of the seven methods and ten seeds on the pooled cruise test frames (test_cruise):
 - precision-recall curve of every main taxon at IoU 0.5 as the monotone envelope sampled at 101 recall points (as
   evaluate.ap_from), averaged over the main taxa, so that the area under the mean curve is the mAP50 of evaluate.py;
   the rare group pools its taxa into one curve, as rare_AP50; curves are then averaged over the ten seeds;
@@ -19,7 +19,7 @@ import numpy as np
 
 import evaluate as ev
 
-METHODS = ['B0_base', 'B11_rfs_paste', 'B10_context_collage', 'B3_naive_paste', 'GRAFT_s']
+METHODS = ['B0_base', 'B11_rfs_paste', 'B10_context_collage', 'B3_naive_paste', 'B6_photo', 'GRAFT_s', 'GRAFT_s_photo']
 X = np.linspace(0, 1, 101)
 CONF = 0.25
 
@@ -98,7 +98,7 @@ def main():
             k = keep[:, 0]
             curves_rare.append(envelope(sc[k], tp[k, 0], n_gt[:, rare_t].sum()))
             cms.append(confusion(pred, gt, names))
-        key = 'GRAFT' if m == 'GRAFT_s' else m
+        key = 'GRAFT' if m == 'GRAFT_s_photo' else m
         rep = stats['methods'][key]['test']['mAP50'][0]
         assert abs(np.mean(areas) - rep) < 1e-6, (m, np.mean(areas), rep)    # same mAP50 as the paper
         out['methods'][key] = {'pr_main': np.mean(curves_main, 0).tolist(), 'pr_rare': np.mean(curves_rare, 0).tolist(),

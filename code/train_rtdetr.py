@@ -1,7 +1,7 @@
 """Train RT-DETR-l with one training-time augmentation, then predict the evaluation lists.
 
     python code/train_rtdetr.py --root data --train cruise_trainval,oc_train --val oc_val --aug graft --aug-args '{...}' \
-        --seed 0 --name t_GRAFT_s_rtdetr-l --project runs/detectors --predict test_cruise,oc_test,cruise_val --batch 8
+        --seed 0 --name t_GRAFT_s_photo_rtdetr-l --project runs/detectors --predict test_cruise,oc_test,cruise_val --batch 8
 
 The recipe is that of train.py (COCO weights, 640 px, MuSGD with lr0 0.01 and momentum 0.9, 100 epochs, weights of the last
 epoch) with a batch size of 8, as in the paper.  Two things differ, because Ultralytics stretches every frame to 640 x 640 for RT-DETR without
